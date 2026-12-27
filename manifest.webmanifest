@@ -1,0 +1,17 @@
+{
+ "id": "./",
+ "name": "Divine Office hymn tunes",
+ "short_name": "Office Hymns",
+ "description": "See and hear the chant tune for each celebration, to sing along with a printed Divine Office Hymnal.",
+ "lang": "en",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#4c2a7d",
+ "theme_color": "#4c2a7d",
+ "icons": [
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}

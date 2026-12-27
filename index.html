@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Divine Office hymn tunes</title>
+<meta name="claude:search" content="A sing-along companion to a printed Divine Office hymnal. Choose a celebration from the Proper of Seasons, Proper of Saints or Common of Saints, pick the hour, see the plainsong melody in modern notation and play it on a soft organ, with tempo, key and verse controls. Chant player, hymn tune book, breviary hymns. Hymns whose hymnal page is not in yet are marked missing. The heading takes the liturgical colour of the day.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Office Hymns">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#17151b" media="(prefers-color-scheme:dark)">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17151b);--ink:light-dark(#1b1720,#f1eef4);--soft:light-dark(#625c69,#b3abba);--rule:light-dark(#dcd8e0,#3a3541);--field:light-dark(#f4f2f6,#242029);--hot:light-dark(#c4122f,#ff7587);--band:#4c2a7d;--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.violet{--band:#4c2a7d;--on:#fff}.gold{--band:#f2c53d;--on:#1b1720}.red{--band:#ad1524;--on:#fff}.green{--band:#1d6341;--on:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;display:grid;grid-template-columns:340px minmax(0,1fr);overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;background:none;cursor:pointer;border-radius:8px;touch-action:manipulation}
+button:focus-visible,input:focus-visible,.n:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+nav{height:100%;overflow-y:auto;border-right:1px solid var(--rule);padding:16px}
+nav h2{font-size:22px;line-height:1.1}
+#q{width:100%;min-height:44px;font-size:17px;border:1px solid var(--rule);border-radius:8px;background:var(--field);padding:8px 12px;margin:12px 0}
+#parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--field);border-radius:10px;padding:4px;position:sticky;top:-16px;z-index:1}
+#parts button{font-size:15px;line-height:1.15;padding:6px 4px}
+#parts [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav h3{font-size:15px;font-weight:400;color:var(--soft);margin:18px 0 2px}
+.row{display:flex;width:100%;gap:10px;align-items:center;text-align:left;padding:8px;line-height:1.2}
+.row i{flex:none;width:12px;height:26px;border-radius:3px;background:var(--band)}
+.row span{flex:1}.row small{color:var(--soft);font-size:14px;display:block}
+.row[aria-current=true]{background:var(--field);font-weight:700}
+#hours small{display:block;font-size:13px}
+#today{margin-top:4px}
+#tally{font-size:15px;color:var(--soft);margin-top:12px}
+#only{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer}#only input{width:22px;height:22px;accent-color:var(--hot);margin:0}
+.row u{flex:none;text-decoration:none;font-size:14px;font-weight:400;color:var(--soft)}.row u.no{color:var(--hot)}
+main{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header{background:var(--band);color:var(--on);padding:14px 20px 0}
+header p{font-size:15px}
+#app{border-top:1px solid var(--rule);margin-top:24px;padding:14px 0 8px;font-size:16px}#app button{border:1px solid var(--rule);padding:0 16px;border-radius:22px;margin:10px 8px 0 0}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:700;text-wrap:balance;margin:2px 0 4px}
+#back{display:none;padding:0 14px 0 0;text-decoration:underline;text-underline-offset:4px}
+#hours{display:flex;overflow-x:auto;gap:4px;margin:10px -20px 0;padding:0 20px;scrollbar-width:none}
+#hours button{flex:none;line-height:1.1;padding:6px 14px;border-radius:8px 8px 0 0;color:var(--on);font-size:16px}
+#hours [aria-selected=true]{background:var(--bg);color:var(--ink)}
+#sheet{overflow-y:auto;padding:18px 20px 28px}
+#sheet h2{font-size:25px;line-height:1.12;text-wrap:balance}
+#sheet p{color:var(--soft);font-size:15px;max-width:64ch}
+#sheet p:empty{display:none}#latin em{font-size:17px}
+#sheet #rub{color:var(--ink);font-size:16px;margin-top:6px}
+#rub button{min-height:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;color:var(--hot)}
+#sheet #miss{color:var(--ink);border:2px dashed var(--hot);border-radius:8px;padding:8px 12px;margin-top:10px}
+#miss b{color:var(--hot)}
+#score{margin:10px 0 14px;max-width:900px}
+#score svg{display:block;width:100%;overflow:visible}
+#score .lab{color:var(--soft);font-size:15px;margin-top:6px}
+.n{cursor:pointer;fill:var(--ink);stroke:none}.n .sq{fill:none;stroke:var(--ink)}
+.n.on{fill:var(--hot)}.n.on .sq{stroke:var(--hot)}
+.n .hit{fill:transparent}.n.on .hit{fill:color-mix(in srgb,var(--hot) 18%,transparent)}
+#bar{border-top:1px solid var(--rule);background:var(--bg);padding:10px 20px max(10px,env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+#oops{flex-basis:100%;grid-column:1/-1;color:var(--hot);font-size:15px}#oops:empty{display:none}
+#play{line-height:1.1;background:var(--ink);color:var(--bg);min-width:132px;min-height:52px;font-size:19px;font-weight:700;border-radius:26px}
+#pitch{border:1px solid var(--rule);padding:0 14px;border-radius:22px}
+.st{display:flex;align-items:center;gap:2px;font-size:15px}
+.st button{width:44px;font-size:22px;background:var(--field)}
+.st output{display:block;min-width:58px;text-align:center;line-height:1.15}
+.st small{display:block;color:var(--soft);font-size:13px}
+#play small{display:block;font-size:13px;font-weight:400;line-height:1.1}
+.empty{padding:26px 0;max-width:46ch}
+@media(max-width:760px){
+ body{display:block}nav,main{height:100%}nav{border:0}
+ body:not(.list) nav,body.list main{display:none}
+ #back{display:inline-block}header{padding:2px 16px 0}#hours{margin-inline:-16px;padding-inline:16px}
+ #sheet{padding:14px 16px 20px}
+ #bar{padding:8px 12px max(8px,env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 6px}
+ #play,#pitch{grid-column:span 3;min-height:48px}.st{grid-column:span 2;justify-content:space-between}
+ .st button{width:36px}.st output{min-width:0;font-size:14px}
+}
+nav{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-left:calc(16px + env(safe-area-inset-left,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+header{border-top:env(safe-area-inset-top,0px) solid var(--band)}
+@media(max-height:480px){h1{font-size:22px}header p{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Contents">
+ <h2>Divine Office hymn tunes</h2>
+ <div id="today"></div>
+ <input id="q" type="search" placeholder="Search feast, title or hymn number" aria-label="Search feast, title or hymn number" autocomplete="off">
+ <div id="parts"></div>
+ <p id="tally"></p><label id="only"><input type="checkbox" id="mine">Show only hymns from the hymnal</label>
+ <div id="toc"></div>
+ <section id="app" hidden></section>
+</nav>
+<main>
+ <header id="head"><button id="back">Contents</button><p id="where"></p><h1 id="name"></h1><p id="page"></p><div id="hours" role="tablist"></div></header>
+ <section id="sheet"><h2 id="title"></h2><p id="latin"></p><p id="rub"></p><p id="miss"></p><div id="score"></div><p id="src"></p></section>
+ <div id="bar">
+  <p id="oops" role="alert"></p>
+  <button id="play">Play</button><button id="pitch">First note</button>
+  <div class="st"><button id="v-" aria-label="Fewer verses">−</button><output id="v"></output><button id="v+" aria-label="More verses">+</button></div>
+  <div class="st"><button id="t-" aria-label="Slower">−</button><output id="t"></output><button id="t+" aria-label="Faster">+</button></div>
+  <div class="st"><button id="k-" aria-label="Lower key">−</button><output id="k"></output><button id="k+" aria-label="Higher key">+</button></div>
+ </div>
+</main>
+<script>
+{
+/* ---------- data ----------
+CAL: parts > groups > celebrations > hours [hour, Latin title, tune id].
+TUNES: m = melody, a = Amen, d = MIDI pitch of "do", v = stanzas (0 = melody changes by stanza), s = source, c = 1 when read from the printed hymnal (then e = English title, n = hymn number, q = mode and melody, r = printed rubric). A tune without c stands in for a page that is still missing.
+Melody: one item per syllable, notes joined by "/". A number is a scale step above "do" (0 = do, -1 = ti below).
+After a number: b flat, # sharp, . dot, _ line over the note, ~ quilisma. Breaths: , tick  ; half bar  : full bar  | double bar. */
+const CAL=[{"k":"S","n":"Proper of Seasons","g":[
+{"n":"Advent","c":[
+{"n":"Advent, through December 16","p":"1","i":"adv1","h":[["Vespers","Conditor alme siderum","7424"],["Compline","Te lucis ante terminum","16423"],["Office of Readings","Verbum supernum prodiens, a Patre","8227"],["Lauds","Vox clara ecce intonat","20362"],["Terce","Nunc, Sancte, nobis Spiritus","18010"],["Sext","Rector potens, verax Deus","18012"],["None","Rerum, Deus, tenax vigor","18015"]]},
+{"n":"Advent, from December 17","p":"15","i":"adv2","h":[["Vespers","Verbum salutis omnium","14187"],["Compline","Christe, qui splendor et dies","4685"],["Office of Readings","Veni, redemptor gentium","4241"],["Lauds","Magnis prophetae vocibus","4243"],["Terce","Certum tenentes ordinem","4238"],["Sext","Dicamus laudes Domino","4239"],["None","Ternis horarum terminis","4240"]]}]},
+{"n":"Christmas Time","c":[
+{"n":"Christmas Time before Epiphany","p":"29","i":"xmas1","h":[["Vespers","Christe, redemptor omnium, ex Patre","b22"],["Compline","Te lucis ante terminum","b19"],["Office of Readings","Candor aeternae Deitatis alme","b16"],["Office of Readings, Octave option","Candor aeternae Deitatis alme","b23"],["Lauds","A solis ortus cardine","b15"],["Terce","Nunc, Sancte, nobis Spiritus","b18"],["Sext","Rector potens, verax Deus","16390"],["None","Rerum, Deus, tenax vigor","19802"]]},
+{"n":"The Holy Family of Jesus, Mary and Joseph","p":"29+","i":"holyfam","h":[["Vespers","O lux beata caelitum","14250"],["Office of Readings","Dulce fit nobis","b20"],["Lauds","Christe, splendor Patris","b17"]]},
+{"n":"Mary, the Holy Mother of God","p":"29+","i":"mothergod","h":[["Vespers","Corde natus ex Parentis","8424"],["Office of Readings","Radix Iesse floruit","b24"],["Lauds","Fit porta Christi pervia","b21"]]},
+{"n":"Epiphany until the Baptism of the Lord","p":"55","i":"xmas2","h":[["Vespers I of Epiphany","Quicumque Christum quaeritis","b0"],["Vespers","Hostis Herodes impie","b25"],["Compline","Christe, qui splendor et dies","b26"],["Office of Readings","Magi videntes parvulum","8702"],["Lauds","Quicumque Christum quaeritis","b0"],["Terce","Certum tenentes ordinem","b1"],["Sext","Dicamus laudes Domino","16819"],["None","Ternis horarum terminis","16829"]]},
+{"n":"The Baptism of the Lord","p":"55+","i":"baptism","h":[["Vespers I","A Patre Unigenite","b2"],["Office of Readings","Implente munus debitum","b3"],["Lauds","Iesus refulsit omnium","9665"],["Terce","Certum tenentes ordinem","b1"],["Sext","Dicamus laudes Domino","16819"],["None","Ternis horarum terminis","16829"],["Vespers II","Implente munus debitum","b3"]]}]},
+{"n":"Lent and Holy Week","c":[
+{"n":"Sundays of Lent","p":"75","i":"lentsun","h":[["Vespers","Audi, benigne Conditor","4475"],["Office of Readings","Ex more docti mystico","16932"],["Lauds","Precemur omnes cernui","16934"],["Terce","Dei fide, qua vivimus","7263"],["Sext","Qua Christus hora sitiit","7264"],["None","Ternis ter horis numerus","7265"],["Compline, Weeks I, III, V","Te lucis ante terminum","19804"],["Compline, Weeks II, IV","Christe, qui splendor et dies","4686"]]},
+{"n":"Weekdays of Lent","p":"75","i":"lentwk","h":[["Vespers","Iesu, quadragenariae","16931"],["Office of Readings","Nunc tempus acceptabile","16933"],["Lauds","Iam, Christe, sol iustitiae","7266"],["Terce","Dei fide, qua vivimus","7263"],["Sext","Qua Christus hora sitiit","7264"],["None","Ternis ter horis numerus","7265"],["Compline, Weeks I, III, V","Te lucis ante terminum","19804"],["Compline, Weeks II, IV","Christe, qui splendor et dies","4686"]]},
+{"n":"Holy Week","p":"97","i":"holywk","h":[["Vespers","Vexilla Regis prodeunt","19794"],["Office of Readings","Pange, lingua, gloriosi proelium","17737"],["Lauds","En acetum, fel, arundo","19795"],["Daytime Prayer","Celsae salutis gaudia","17766"]]},
+{"n":"Holy Thursday, Evening","p":"105","i":"hthu","h":[["Vespers","O memoriale mortis Domini","17778"]]},
+{"n":"Good Friday","p":"105","i":"gfri","h":[["Office of Readings","Pange, lingua, gloriosi proelium","17737"],["Lauds","En acetum, fel, arundo","19795"],["Vespers","Vexilla Regis prodeunt","19794"]]},
+{"n":"Holy Saturday","p":"105","i":"hsat","h":[["Office of Readings","Christe, caelorum Domine","17854"],["Lauds","Tibi, Redemptor omnium","17747"],["Vespers","Auctor salutis unice","19352"]]}]},
+{"n":"Easter Time","c":[
+{"n":"Easter, before Ascension","p":"119","i":"easter1","h":[["Vespers","Ad cenam Agni providi","4502"],["Office of Readings","Hic est dies verus Dei","15086"],["Lauds","Aurora lucis rutilat","15087"],["Terce","Iam surgit hora tertia","15088"],["Sext","Venite, servi, supplices","15089"],["None","Haec hora, quae resplenduit","15090"],["Compline","Iesu, redemptor saeculi","15084"],["Vespers, weekday option","O rex aeterne, Domine","4541"],["Office of Readings, weekday option","Laetare, caelum, desuper","10293"],["Lauds, weekday option","Chorus novae Ierusalem","7291"]]},
+{"n":"The Ascension of the Lord","p":"139","i":"ascension","h":[["Vespers","Iesu, nostra redemptio","4515"],["Office of Readings","Aeterne Rex altissime","8704"],["Lauds","Optatus votis omnium","15200"]]},
+{"n":"After Ascension","p":"139","i":"easter2","h":[["Vespers","Veni, creator Spiritus","14258"],["Office of Readings","Aeterne Rex altissime","8704"],["Lauds","Optatus votis omnium","15200"],["Compline","Iesu, redemptor saeculi","15084"]]},
+{"n":"Pentecost Sunday","p":"139+","i":"pentecost","h":[["Vespers","Veni, creator Spiritus","14258"],["Office of Readings","Lux iucunda, lux insignis","15367"],["Lauds","Beata nobis gaudia","17804"],["Terce","Iam Christus astra ascenderat","17812"],["Sext","Venite, servi, supplices","17810"],["None","Haec hora, quae resplenduit","17811"]]}]},
+{"n":"Solemnities of the Lord","c":[
+{"n":"The Most Holy Trinity","p":"159","i":"trinity","h":[["Vespers","Immensa et una, Trinitas","15453"],["Office of Readings","Te Patrem summum","15454"],["Lauds","Trinitas, summo solio","15455"]]},
+{"n":"The Body and Blood of Christ","p":"165","i":"corpus","h":[["Vespers","Pange, lingua, gloriosi corporis","8671"],["Office of Readings","Sacris sollemniis","16418"],["Lauds","Verbum supernum prodiens, nec Patris","15553"]]},
+{"n":"The Most Sacred Heart of Jesus","p":"171","i":"sacredheart","h":[["Vespers","Auctor beate saeculi","10383"],["Office of Readings","Cor, arca legem continens","8129"],["Lauds","Iesu, auctor clementiae","8737"]]},
+{"n":"Christ the King","p":"177","i":"king","h":[["Vespers","Te saeculorum principem","11361"],["Office of Readings","Iesu, rex admirabilis","16104"],["Lauds","Aeterna imago Altissimi","16110"]]}]},
+{"n":"Ordinary Time, Weeks I and III","c":[
+{"n":"Sunday, Weeks I and III","p":"189","i":"ot10","h":[["Vespers I","Deus, creator omnium","7367"],["Office of Readings, night","Primo dierum omnium","4556"],["Office of Readings, day","Dies aetasque ceteris","15628"],["Lauds","Aeterne rerum conditor","19477"],["Vespers II","Lucis creator optime","15605"]]},
+{"n":"Monday, Weeks I and III","p":"189+","i":"ot11","h":[["Office of Readings, night","Somno refectis artubus","15627"],["Office of Readings, day","Aeterna lux, divinitas","15607"],["Lauds","Splendor paternae gloriae","15608"],["Vespers","Immense caeli conditor","15611"]]},
+{"n":"Tuesday, Weeks I and III","p":"189+","i":"ot12","h":[["Office of Readings, night","Consors paterni luminis","15616"],["Office of Readings, day","O sacrosancta Trinitas","15617"],["Lauds","Pergrata mundo nuntiat","15629"],["Vespers","Telluris ingens conditor","15635"]]},
+{"n":"Wednesday, Weeks I and III","p":"189+","i":"ot13","h":[["Office of Readings, night","Rerum creator optime","15618"],["Office of Readings, day","Scientiarum Domino","15619"],["Lauds","Nox et tenebrae et nubila","15630"],["Vespers","Caeli Deus sanctissime","15636"]]},
+{"n":"Thursday, Weeks I and III","p":"189+","i":"ot14","h":[["Office of Readings, night","Nox atra rerum contegit","15620"],["Office of Readings, day","Christe, precamur, adnuas","15621"],["Lauds","Sol ecce surgit igneus","15631"],["Vespers","Magnae Deus potentiae","15637"]]},
+{"n":"Friday, Weeks I and III","p":"189+","i":"ot15","h":[["Office of Readings, night","Tu, Trinitatis Unitas","15622"],["Office of Readings, day","Adesto, Christe, cordibus","15623"],["Lauds","Aeterna caeli gloria","15632"],["Vespers","Plasmator hominis, Deus","15638"]]},
+{"n":"Saturday, Weeks I and III","p":"189+","i":"ot16","h":[["Office of Readings, night","Summae Deus clementiae","15625"],["Office of Readings, day","Auctor perennis gloriae","15624"],["Lauds","Aurora iam spargit polum","15633"]]}]},
+{"n":"Ordinary Time, Weeks II and IV","c":[
+{"n":"Sunday, Weeks II and IV","p":"245","i":"ot20","h":[["Vespers I","Rerum, Deus, fons omnium","4637"],["Office of Readings, night","Mediae noctis tempus est","4610"],["Office of Readings, day","Salve dies, dierum gloria","10458"],["Lauds","Ecce iam noctis tenuatur umbra","19480"],["Vespers II","O lux, beata Trinitas","4267"]]},
+{"n":"Monday, Weeks II and IV","p":"245+","i":"ot21","h":[["Office of Readings, night","Ipsum nunc nobis tempus est","4615"],["Office of Readings, day","Vita sanctorum, via, spes","16745"],["Lauds","Lucis largitor splendide","7502"],["Vespers","Luminis fons, lux et origo","15699"]]},
+{"n":"Tuesday, Weeks II and IV","p":"245+","i":"ot22","h":[["Office of Readings, night","Nocte surgentes vigilemus omnes","4616"],["Office of Readings, day","Ad preces nostras deitatis aures","10445"],["Lauds","Aeterne lucis conditor","16710"],["Vespers","Sator princepsque temporum","16712"]]},
+{"n":"Wednesday, Weeks II and IV","p":"245+","i":"ot23","h":[["Office of Readings, night","O sator rerum, reparator aevi","4617"],["Office of Readings, day","Christe, lux vera, bonitas et vita","10444"],["Lauds","Fulgentis auctor aetheris","14141"],["Vespers","Sol, ecce, lentus occidens","16746"]]},
+{"n":"Thursday, Weeks II and IV","p":"245+","i":"ot24","h":[["Office of Readings, night","Ales diei nuntius","4618"],["Office of Readings, day","Amoris sensus erige","10447"],["Lauds","Iam lucis orto sidere","15509"],["Vespers","Deus, qui claro lumine","16747"]]},
+{"n":"Friday, Weeks II and IV","p":"245+","i":"ot25","h":[["Office of Readings, night","Galli cantu mediante noctis","4620"],["Office of Readings, day","Adesto, rerum conditor","16749"],["Lauds","Deus, qui caeli lumen es","16748"],["Vespers","Horis peractis undecim","15693"]]},
+{"n":"Saturday, Weeks II and IV","p":"245+","i":"ot26","h":[["Office of Readings, night","Lux aeterna, lumen potens","4621"],["Office of Readings, day","Deus de nullo veniens","16750"],["Lauds","Diei luce reddita","16058"]]},
+{"n":"Thirty-Fourth Week, optional hymns","p":"183","i":"ot34","h":[["Office of Readings","Dies irae, dies illa","20352"],["Lauds","Quid sum miser","16848"],["Vespers","Peccatricem qui solvisti","16849"]]}]},
+{"n":"Daytime Prayer and Compline, Ordinary Time","c":[
+{"n":"Daytime Prayer, Sundays","p":"301","i":"dtsun","h":[["Terce, first hymn","Nunc, Sancte, nobis Spiritus","15602"],["Sext, first hymn","Rector potens, verax Deus","15603"],["None, first hymn","Rerum, Deus, tenax vigor","15604"],["Terce, second hymn","Certum tenentes ordinem","16812"],["Sext, second hymn","Dicamus laudes Domino","16817"],["None, second hymn","Ternis horarum terminis","16827"]]},
+{"n":"Daytime Prayer, weekdays","p":"301","i":"dtwk","h":[["Terce, first hymn","Nunc, Sancte, nobis Spiritus","4557"],["Sext, first hymn","Rector potens, verax Deus","15609"],["None, first hymn","Rerum, Deus, tenax vigor","15610"],["Terce, second hymn","Certum tenentes ordinem","16814"],["Sext, second hymn","Dicamus laudes Domino","16820"],["None, second hymn","Ternis horarum terminis","16830"]]},
+{"n":"Compline","p":"337","i":"compline","h":[["Sundays, first hymn","Te lucis ante terminum","4677"],["Weekdays, first hymn","Te lucis ante terminum","4680"],["Memorials, first hymn","Te lucis ante terminum","4681"],["Feasts, first hymn","Te lucis ante terminum","4682"],["Solemnities, first hymn","Te lucis ante terminum","4683"],["Sundays, second hymn","Christe, qui splendor et dies","7515"],["Weekdays, second hymn","Christe, qui splendor et dies","7519"],["Memorials, second hymn","Christe, qui splendor et dies","7518"],["Feasts, second hymn","Christe, qui splendor et dies","7517"],["Solemnities, second hymn","Christe, qui splendor et dies","16706"]]}]}]},{"k":"P","n":"Proper of Saints","g":[
+{"n":"January","c":[
+{"n":"St. Agnes","p":"349+","i":"01-21","h":[["Office of Readings","Igne divini radians amoris","16975"],["Lauds and Vespers","Agnes beatae virginis","14293"]]},
+{"n":"Conversion of St. Paul","p":"349+","i":"01-25","h":[["Office of Readings","Pressi malorum pondere","18005"],["Lauds","Doctor egregie, Paule","4250"],["Vespers","Excelsam Pauli gloriam","17971"]]}]},
+{"n":"February","c":[
+{"n":"Presentation of the Lord","p":"349+","i":"02-02","h":[["Office of Readings","Legis sacratae sanctis caeremoniis","16967"],["Lauds","Adorna, Sion, thalamum","8254"],["Vespers","Quod chorus vatum","4307"]]},
+{"n":"Chair of St. Peter","p":"349+","i":"02-22","h":[["Office of Readings","Iam, bone pastor, Petre","4329"],["Lauds","Petrus beatus catenarum laqueos","17500"],["Vespers","Divina vox te deligit","7483"]]}]},
+{"n":"March","c":[
+{"n":"St. Joseph, Spouse of Mary","p":"349+","i":"03-19","h":[["Vespers","Te, Ioseph, celebrent","20562"],["Office of Readings","Iste, quem laeti colimus","20558"],["Lauds","Caelitum, Ioseph, decus","17643"]]},
+{"n":"Annunciation of the Lord","p":"349+","i":"03-25","h":[["Vespers I","Agnoscat omne saeculum","8264"],["Office of Readings","Iam caeca vis mortalium","17688"],["Lauds","O lux, salutis nuntia","17707"],["Vespers II","Ave, maris stella","8878"]]}]},
+{"n":"April","c":[
+{"n":"St. Mark","p":"349+","i":"04-25","h":[["Office of Readings","O vir beate, Apostolis","17817"],["Lauds and Vespers","Mentibus laetis tua festa, Marce","17997"]]},
+{"n":"St. Catherine of Siena","p":"349+","i":"04-29","h":[["Office of Readings","Virgo prudentum comitata coetum","18025"],["Lauds and Vespers","Te, Catharina, maximis","7288"]]}]},
+{"n":"May","c":[
+{"n":"St. Joseph the Worker","p":"349+","i":"05-01","h":[["Office of Readings","Te, pater Ioseph, opifex colende","15727"],["Lauds","Aurora solis nuntia","16105"],["Vespers","Te, Ioseph, celebrent","20562"]]},
+{"n":"Sts. Philip and James","p":"349+","i":"05-03","h":[["Office of Readings","Philippe, summae honoribus","18004"]]},
+{"n":"St. Matthias","p":"349+","i":"05-14","h":[["Office of Readings","Matthia, sacratissimo","10222"]]},
+{"n":"Visitation of Mary","p":"349+","i":"05-31","h":[["Office of Readings","Veni, praecelsa Domina","18023"],["Lauds","Veniens, mater inclita","15524"],["Vespers","Concito gressu petis alta montis","17962"]]}]},
+{"n":"June","c":[
+{"n":"St. Barnabas","p":"349+","i":"06-11","h":[["Office of Readings","O vir beate, Apostolis","17817"],["Lauds and Vespers","Barnabae clarum colimus","17931"]]},
+{"n":"Nativity of St. John the Baptist","p":"349+","i":"06-24","h":[["Vespers","Ut queant laxis","15660"],["Office of Readings","Antra deserti teneris","15662"],["Lauds","O nimis felix","15663"]]},
+{"n":"Sts. Peter and Paul","p":"349+","i":"06-29","h":[["Vespers I","Aurea luce","19988"],["Office of Readings","Felix per omnes festum","4564"],["Lauds","Apostolorum passio","4565"],["Vespers II","O Roma felix","10407"]]}]},
+{"n":"July","c":[
+{"n":"St. Thomas","p":"349+","i":"07-03","h":[["Lauds","Qui luce splendes ordinis","18008"]]},
+{"n":"St. Benedict","p":"349+","i":"07-11","h":[["Office of Readings and Vespers","Inter aeternas superum coronas","9826"],["Lauds","Legifer prudens","17990"]]},
+{"n":"St. Mary Magdalene","p":"349+","i":"07-22","h":[["Lauds","Aurora surgit lucida","8747"],["Vespers","Magdalae sidus","9154"]]},
+{"n":"St. James","p":"349+","i":"07-25","h":[["Lauds","Te nostra laetis laudibus","10481"]]},
+{"n":"Sts. Joachim and Anne","p":"349+","i":"07-26","h":[["Lauds","Nocti succedit lucifer","18003"],["Vespers","Dum tuas festo, pater","17965"]]},
+{"n":"Sts. Martha, Mary and Lazarus","p":"349+","i":"07-29","h":[["Office of Readings and Vespers","Te gratulantes pangimus","18019"],["Lauds","Quas tibi laudes","18006"]]},
+{"n":"St. Ignatius of Loyola","p":"349+","i":"07-31","h":[["Lauds and Vespers","Magnae cohortis principem","17991"]]}]},
+{"n":"August","c":[
+{"n":"Transfiguration of the Lord","p":"349+","i":"08-06","h":[["Office of Readings","Caelestis formam gloriae","10535"],["Lauds","Dulcis Iesu memoria","10536"],["Vespers","O nata lux de lumine","10537"]]},
+{"n":"St. Dominic","p":"349+","i":"08-08","h":[["Lauds and Vespers","Novus athleta Domini","17960"]]},
+{"n":"St. Lawrence","p":"349+","i":"08-10","h":[["Office of Readings and Vespers","Martyris Christi colimus triumphum","10557"],["Lauds","In martyris Laurentii","10556"]]},
+{"n":"Assumption of Mary","p":"349+","i":"08-15","h":[["Vespers","Gaudium mundi, nova stella caeli","10573"],["Office of Readings","Aurora velut fulgida","10574"],["Lauds","Solis, o Virgo, radiis amicta","10575"]]},
+{"n":"St. Bernard","p":"349+","i":"08-20","h":[["Lauds and Vespers","Bernarde, gemma caelitum","4614"]]},
+{"n":"Queenship of Mary","p":"349+","i":"08-22","h":[["Office of Readings","Rerum supremo in vertice","4619"],["Lauds","O quam glorifica luce coruscas","19273"],["Vespers","Mole gravati criminum","4613"]]},
+{"n":"St. Bartholomew","p":"349+","i":"08-24","h":[["Lauds","Relucens inter principes","9089"]]},
+{"n":"St. Augustine","p":"349+","i":"08-28","h":[["Lauds and Vespers","Fulget in caelis celebris sacerdos","8822"]]},
+{"n":"Passion of St. John the Baptist","p":"349+","i":"08-29","h":[["Office of Readings and Vespers","Praecessor almus gratiae","4623"],["Lauds","O nimis felix","15663"]]}]},
+{"n":"September","c":[
+{"n":"St. Gregory the Great","p":"349+","i":"09-03","h":[["Lauds and Vespers","Anglorum iam apostolus","20223"]]},
+{"n":"Nativity of Mary","p":"349+","i":"09-08","h":[["Office of Readings and Vespers","Beata Dei genetrix","10612"],["Lauds","O sancta mundi domina","10611"]]},
+{"n":"St. John Chrysostom","p":"349+","i":"09-13","h":[["Lauds and Vespers","Laude te cives superi coronant","15702"]]},
+{"n":"Exaltation of the Holy Cross","p":"349+","i":"09-14","h":[["Office of Readings","Salve, crux sancta","10642"],["Lauds","Signum crucis mirabile","4626"],["Vespers","Vexilla Regis prodeunt","19794"]]},
+{"n":"Our Lady of Sorrows","p":"349+","i":"09-15","h":[["Office of Readings","Stabat Mater dolorosa","18018"],["Lauds","Eia, Mater, fons amoris","17970"],["Vespers","Virgo virginum praeclara","20897"]]},
+{"n":"St. Matthew","p":"349+","i":"09-21","h":[["Lauds","Praeclara qua tu gloria","9132"]]},
+{"n":"Archangels Michael, Gabriel and Raphael","p":"349+","i":"09-29","h":[["Office of Readings","Festiva vos, archangeli","7373"],["Lauds","Tibi, Christe, splendor Patris","20936"],["Vespers","Angelum pacis Michael","17930"]]},
+{"n":"St. Jerome","p":"349+","i":"09-30","h":[["Lauds and Vespers","Festiva canimus laude Hieronymum","17972"]]}]},
+{"n":"October","c":[
+{"n":"The Guardian Angels","p":"349+","i":"10-02","h":[["Office of Readings","Aeterne rerum conditor","4630"],["Lauds","Orbis patrator optime","20258"],["Vespers","Custodes hominum psallimus","20261"]]},
+{"n":"St. Francis of Assisi","p":"349+","i":"10-04","h":[["Lauds and Vespers","In caelesti collegio","17989"]]},
+{"n":"Our Lady of the Rosary","p":"349+","i":"10-07","h":[["Lauds and Vespers","Te gestientem gaudiis","20282"]]},
+{"n":"St. Teresa of Jesus","p":"349+","i":"10-15","h":[["Lauds","Regis superni nuntia","19560"],["Vespers","Haec est dies, qua candidae","19561"]]},
+{"n":"St. Luke","p":"349+","i":"10-18","h":[["Office of Readings","O vir beate, Apostolis","17817"],["Lauds and Vespers","Plausibus, Luca, canimus","16324"]]},
+{"n":"Sts. Simon and Jude","p":"349+","i":"10-28","h":[["Lauds","Commune vos, apostoli","17961"]]}]},
+{"n":"November","c":[
+{"n":"All Saints","p":"349+","i":"11-01","h":[["Vespers","Christe, redemptor omnium, conserva","16180"],["Office of Readings","Christe, caelorum habitator alme","16186"],["Lauds","Iesu, salvator saeculi","16213"]]},
+{"n":"St. Martin of Tours","p":"349+","i":"11-11","h":[["Office of Readings and Vespers","Iste confessor Domini sacratus","20330"],["Lauds","Martine, par apostolis","20999"]]},
+{"n":"Presentation of Mary","p":"349+","i":"11-21","h":[["Office of Readings","Salve, mater misericordiae","18016"],["Lauds","Maria, virgo regia","17999"]]},
+{"n":"St. Andrew","p":"349+","i":"11-30","h":[["Lauds","Captator olim piscium","7412"]]}]},
+{"n":"December","c":[
+{"n":"St. Ambrose","p":"349+","i":"12-07","h":[["Lauds","Fortem piumque praesulem","17973"]]},
+{"n":"Immaculate Conception","p":"349+","i":"12-08","h":[["Vespers","Praeclara custos virginum","16123"],["Office of Readings","Te dicimus praeconio","8243"],["Lauds","In plausu grati carminis","16157"]]},
+{"n":"St. Stephen","p":"349+","i":"12-26","h":[["Office of Readings","Festum celebre martyris","b4"],["Lauds","Christus est vita veniens in orbem","b5"]]},
+{"n":"St. John the Evangelist","p":"349+","i":"12-27","h":[["Office of Readings","Virginis virgo venerande custos","b6"],["Lauds","Cohors beata Seraphim","b7"]]},
+{"n":"The Holy Innocents","p":"349+","i":"12-28","h":[["Office of Readings","Hymnum canentes martyrum","b8"],["Lauds","Audit tyrannus anxius","b9"]]}]}]},{"k":"C","n":"Common of Saints","g":[
+{"n":"Dedication and Our Lady","c":[
+{"n":"Dedication of a Church","p":"581","i":"dedication-of-a-church","h":[["Vespers","Urbs Ierusalem beata","8240"],["Office of Readings","Christe, cunctorum dominator alme","17954"],["Lauds","Angularis fundamentum","20293"]]},
+{"n":"Blessed Virgin Mary","p":"587","i":"blessed-virgin-mary","h":[["Vespers I","Maria, quae mortalium","b10"],["Office of Readings","Quem terra, pontus, aethera","18747"],["Lauds","O gloriosa Domina","b11"],["Vespers II, solemnities","Ave, maris stella","8878"],["Vespers II, feasts","Ave, maris stella","b12"],["Vespers II, memorials","Ave, maris stella","b13"]]},
+{"n":"Blessed Virgin Mary on Saturday","p":"595","i":"blessed-virgin-mary-on-saturday","h":[["Office of Readings","O virgo mater, filia","b14"],["Lauds","Quae caritatis fulgidum","9831"]]}]},
+{"n":"Apostles and Martyrs","c":[
+{"n":"Apostles","p":"599","i":"apostles","h":[["Office of Readings","O sempiternae curiae","10482"],["Lauds and Vespers","Exsultet caelum laudibus","16685"]]},
+{"n":"Apostles, Easter Time","p":"599","i":"apostles-easter-time","h":[["Lauds","Claro paschali gaudio","17774"],["Vespers","Tristes erant apostoli","11203"]]},
+{"n":"Several Martyrs","p":"607","i":"several-martyrs","h":[["Office of Readings","Rex gloriose martyrum","4547"],["Lauds","Aeterna Christi munera","17919"],["Vespers","Sanctorum meritis","20600"]]},
+{"n":"One Martyr","p":"613","i":"one-martyr","h":[["Office of Readings","Beate martyr, prospera","17328"],["Lauds","Martyr Dei, qui unicum","20298"],["Vespers","Deus tuorum militum","20192"]]},
+{"n":"Virgin Martyrs","p":"621","i":"virgin-martyrs","h":[["Office of Readings","O Christe, flos convallium","17920"],["Lauds","O castitatis signifer","8827"],["Vespers","Virginis proles","18024"]]}]},
+{"n":"Pastors, Doctors and Virgins","c":[
+{"n":"Several Pastors","p":"627","i":"several-pastors","h":[["Office of Readings","Dum sacerdotum celebrant fideles","8701"],["Lauds","Hi sacerdotes Domini sacrati","17985"],["Vespers","Sacrata nobis gaudia","17949"]]},
+{"n":"One Pastor","p":"633","i":"one-pastor","h":[["Office of Readings","Christe, pastorum caput","8818"],["Lauds","Inclitus rector pater","8817"],["Vespers","Vir celse, forma fulgida","17946"]]},
+{"n":"Doctors of the Church","p":"639","i":"doctors-of-the-church","h":[["Office of Readings and Vespers","Aeterne sol, qui lumine","8821"],["Lauds","Doctor aeternus","17964"]]},
+{"n":"Several Virgins","p":"643","i":"several-virgins","h":[["Office of Readings","Gaudentes festum colimus","17974"],["Lauds and Vespers","Iesu, corona virginum","15289"]]},
+{"n":"One Virgin","p":"645","i":"one-virgin","h":[["Office of Readings","Dulci depromat carmine","15287"],["Lauds","Aptata, virgo, lampade","15288"],["Vespers","Iesu, corona virginum","15289"]]}]},
+{"n":"Holy Men, Holy Women and Religious","c":[
+{"n":"Several Holy Men","p":"651","i":"several-holy-men","h":[["Office of Readings and Vespers","Inclitos Christi famulos canamus","4603"],["Lauds","Beata caeli gaudia","8829"]]},
+{"n":"One Holy Man","p":"655","i":"one-holy-man","h":[["Office of Readings and Vespers","Iesu, redemptor omnium","8830"],["Lauds","Iesu, corona celsior","8828"]]},
+{"n":"Several Holy Women","p":"659","i":"several-holy-women","h":[["Office of Readings","Hae feminae laudabiles","17984"],["Lauds","Nobiles Christi famulas","17959"],["Vespers","Christe, cunctorum sator","17955"]]},
+{"n":"One Holy Woman","p":"665","i":"one-holy-woman","h":[["Office of Readings","Haec femina laudabilis","20036"],["Lauds","Nobilem Christi famulam","16057"],["Vespers","Fortem virili pectore","19205"]]},
+{"n":"Religious","p":"671","i":"religious","h":[["Office of Readings and Vespers","Laeti colentes famulum","8826"],["Lauds","O Redemptoris pietas","10561"]]}]},
+{"n":"Office for the Dead and Te Deum","c":[
+{"n":"Office for the Dead","p":"675","i":"office-for-the-dead","h":[["Office of Readings","Qui vivis ante saecula","18009"],["Lauds","Spes, Christe, nostrae veniae","21084"],["Daytime Prayer","Qui lacrimatus Lazarum","18007"],["Vespers","Immensae rex potentiae","4636"]]},
+{"n":"Te Deum","p":"683","i":"te-deum","h":[["Office of Readings","Te Deum laudamus",""]]}]}]}];
+const TUNES={
+"7424":{"m":"-5 -7 -5 -3 -2 -2 -4 -3_ , -3 -2 -4 -3 -4 -5 -6 -5. ; -3 -4 -6 -5 -4 -5 -6 -7_ , -7 -5 -4 -3 -4 -5 -6 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 3"},
+"16423":{"m":"-4 -5 -6 -5 -6/-7 -6/-5 -5 -5_ , -3 -3/-2~/-1/-2 -3/-4 -3 -3/-2/-3 -4/-5 -6/-5 -5. ; -4 -5 -6 -5 -6/-7 -6/-5~/-4 -6 -6_ , -6 -4 -5 -3 -3/-2/-3 -4/-5 -6/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":4,"s":"Liber Hymnarius, 1983, p. 4"},
+"8227":{"m":"0/1 1 1/2 0 1/2~/3 3/2 1/2 2_ , 4 4/3 2 3/2 1 2/1 0/1 1. ; 1/2 0 1/4 3 3/2 1/2 1/0 0_ , 0 1 2 3/2 1 2/1 0/1 1. |","a":"1/2/1 0./1.","d":63,"v":5,"s":"Liber Hymnarius, 1983, p. 5"},
+"20362":{"m":"-2 -3 -2 0 1 2 1 1_ , 0 1 2 3 2/0 1 2 1. ; 1 1 2 0 0 -2/0 -1 -2 -3_ , -2 -3 -2 0 1 2 1 1. |","a":"1/2/1 0./1.","d":67,"v":5,"s":"Liber Hymnarius, 1983, p. 6"},
+"18010":{"m":"-4 -5 -6 -5 -6/-7 -6/-5 -5 -5_ , -3 -3/-2~/-1/-2 -3/-4 -3 -3/-2/-3 -4/-5 -6/-5 -5. ; -4 -5 -6 -5 -6/-7 -6/-5~/-4 -6 -6_ , -6 -4 -5 -3 -3/-2/-3 -4/-5 -6/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":3,"s":"Liber Hymnarius, 1983, p. 7"},
+"18012":{"m":"-4 -5 -6 -5 -6/-7 -6/-5 -5 -5_ , -3 -3/-2~/-1/-2 -3/-4 -3 -3/-2/-3 -4/-5 -6/-5 -5. ; -4 -5 -6 -5 -6/-7 -6/-5~/-4 -6 -6_ , -6 -4 -5 -3 -3/-2/-3 -4/-5 -6/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":3,"s":"Liber Hymnarius, 1983, p. 8"},
+"18015":{"m":"-4 -5 -6 -5 -6/-7 -6/-5 -5 -5_ , -3 -3/-2~/-1/-2 -3/-4 -3 -3/-2/-3 -4/-5 -6/-5 -5. ; -4 -5 -6 -5 -6/-7 -6/-5~/-4 -6 -6_ , -6 -4 -5 -3 -3/-2/-3 -4/-5 -6/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":3,"s":"Liber Hymnarius, 1983, p. 8"},
+"14187":{"m":"-5 -7 -5 -3 -2 -2 -4 -3_ , -3 -2 -4 -3 -4 -5 -6 -5. ; -3 -4 -6 -5 -4 -5 -6 -7_ , -7 -5 -4 -3 -4 -5 -6 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 9"},
+"4685":{"m":"-4 -5 -6 -5 -6/-7 -6/-5 -5 -5_ , -3 -3/-2~/-1/-2 -3/-4 -3 -3/-2/-3 -4/-5 -6/-5 -5. ; -4 -5 -6 -5 -6/-7 -6/-5~/-4 -6 -6_ , -6 -4 -5 -3 -3/-2/-3 -4/-5 -6/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 9"},
+"4241":{"m":"1 1 1 0 1 3 2 1_ , 3 4 4 4 3 4 4 5. ; 5 5 4 5 3 4 3 1_ , 1 0 1 3 4 1 0 1. |","a":"1/2/1 0./1.","d":62,"v":7,"s":"Liber Hymnarius, 1983, p. 11"},
+"4243":{"m":"-2 -3 -2 0 1 2 1 1 , 0 1 2 3 2/0 1 2 1 ; 1 1 2 0 -2/0 -1 -2 -3 , -2 -3 -2 0 1 2 1 1 |","a":"1/2/1 0/1","d":67,"v":6,"s":"Liber Hymnarius, 1983, p. 11"},
+"4238":{"m":"-4 -5 -6 -5 -6/-7 -6/-5 -5 -5 , -3 -3/-2~/-1/-2 -3/-4 -3 -3/-2/-3 -4/-5 -6/-5 -5 ; -4 -5 -6 -5 -6/-7 -6/-5~/-4 -6 -6 , -6 -4 -5 -3 -3/-2/-3 -4/-5 -6/-5 -5 |","a":"-5/-4/-5 -6/-5","d":74,"v":4,"s":"Liber Hymnarius, 1983, p. 12"},
+"4239":{"m":"-4 -5 -6 -5 -6/-7 -6/-5 -5 -5_ , -3 -3/-2~/-1/-2 -3/-4 -3 -3/-2/-3 -4/-5 -6/-5 -5. ; -4 -5 -6 -5 -6/-7 -6/-5~/-4 -6 -6_ , -6 -4 -5 -3 -3/-2/-3 -4/-5 -6/-5 -5. |","a":"-5/-4/-5 -6/-5","d":74,"v":4,"s":"Liber Hymnarius, 1983, p. 13"},
+"4240":{"m":"-4 -5 -6 -5 -6/-7 -6/-5 -5 -5_ , -3 -3/-2~/-1/-2 -3/-4 -3 -3/-2/-3 -4/-5 -6/-5 -5. ; -4 -5 -6 -5 -6/-7 -6/-5~/-4 -6 -6_ , -6 -4 -5 -3 -3/-2/-3 -4/-5 -6/-5 -5. |","a":"-5/-4/-5 -6/-5","d":74,"v":4,"s":"Liber Hymnarius, 1983, p. 13"},
+"b22":{"m":"0/1 2 4 4/2 1 3 2/1 1 ; 0/2 4 5 5 4 5/6~/7 6/4 5 : 5 5/6 4 4/3 2 1/0 1/2 2 ; 0/1 2 4 4/2 1 3 2/1 1 |","a":"1/2/1 0./1.","d":60,"v":7,"c":1,"e":"O Christ, Redeemer of Us All","n":"30","q":"Mode I, melody 7","r":""},
+"b19":{"m":"1 1 1 0 1 3 2 1 , 3 4 4 4 3 4 4 5 ; 5 5 4 5 3 4 3 1 , 1 0 1 3 4 1 0 1 |","a":"1/2/1 0./1.","d":63,"v":4,"c":1,"e":"To You before the Close of Light","n":"32","q":"Mode II, melody 46","r":""},
+"b16":{"m":"1/2~/3/1 1/0 0/1 1_ 1_ , 3 2 1 2 2_ 1_ ; 1/5/6 5 5 5/4 4_/5_ 3 4/5 4/3 4 4/3/2 1 : 1/4 3/2 1/0 1/1 0 , 3/2 3/4 3/2 1/0 1/2 2_/1_ ; 1/2~/3/1 1/0 0/1 1_ 1_ |","a":"1/2/1 0./1.","d":60,"v":5,"c":1,"e":"Loving, Eternal Splendor of the Godhead","n":"34","q":"Mode I, melody 22","r":""},
+"b23":{"m":"2_ 1 2 4/5 4/3/2 , 1/2/3 4 3/2 1/2 2_ 2_ ; 2/4 5 5 4/5 5 , 7 5 4/5 4/3/2 1/2 2 : 2 2 1 2/3 1_/0_ , 1 2 3 1 3/4/5 5 , 4 3/2 1/2 2_ 2_ |","a":"2/3/2 1./2.","d":60,"v":5,"c":1,"e":"Loving, Eternal Splendor of the Godhead","n":"34","q":"Mode IV, melody 72","r":"Alternate melody for optional use during the Christmas Octave."},
+"b15":{"m":"1 2 3 4/5 1 2/3~/4 3/2 2 ; 4 5/7 7 7/6 5/4 5/6 6 6 : 5 5/7/8 7 7/6 5/4 5/6/5 4/3 2/3~/4/5 ; 1 2 3 5/6 5 4/3/4 3/2 2 |","a":"2/3/2 1./2.","d":58,"v":8,"c":1,"e":"From Lands beneath the Rising Sun","n":"","q":"Mode III, melody 53","r":""},
+"b18":{"m":"1 1 1 0 1 3 2 1 , 3 4 4 4 3 4 4 5 ; 5 5 4 5 3 4 3 1 , 1 0 1 3 4 1 0 1 |","a":"1/2/1 0./1.","d":63,"v":3,"c":1,"e":"Now, Holy Spirit, Come, Descend","n":"","q":"Mode II, melody 46","r":""},
+"16390":{"m":"1 1 1 0 1 3 2 1 , 3 4 4 4 3 4 4 5 ; 5 5 4 5 3 4 3 1 , 1 0 1 3 4 1 0 1 |","a":"1/2/1 0/1","d":62,"v":3,"s":"Liber Hymnarius, 1983, p. 25"},
+"19802":{"m":"1 1 1 0 1 3 2 1_ ; 3 4 4 4 3 4 4 5. ; 5 5 4 5 3 4 3 1_ , 1 0 1 3 4 1 0 1. |","a":"1/2/1 0./1.","d":62,"v":3,"s":"Liber Hymnarius, 1983, p. 25"},
+"14250":{"m":"0/1 1 3/2 1 0 3 4/5 5. , 4/5 3 3/2 1/3 3/2 1/2 1 0. ; 0/1 1 1/0 1 2/3 5 4/3 3. , 4/5 2 3/2 1 0 2/3 1 1. |","a":"1/2/1 0./1.","d":62,"v":6,"s":"Liber Hymnarius, 1983, p. 26"},
+"b20":{"m":"5/4 5 6 7/6 5 , 6 7 5 6 5_ 4_ ; 2/3 2 1 1/5 5 , 5 4 5 6 6/7 4 : 6_ 8 7 6/5 4 , 1 2 3 4 4/5 5 , 4_ 2 3 4_ 4_ |","a":"4/5/4 3./4.","d":58,"v":5,"c":1,"e":"Sweet Is the Memory","n":"","q":"Mode VIII, melody 94","r":""},
+"b17":{"m":"-3 -3/-2 -2/-3 -4/-5 -4/-3 -3 , -2 0 0/-1 -2/-3 -4/-3 -3 ; 0 1/2 2 1/0 1/0 -2_/-3_ , -2/0 -2 -2/-3 -4/-5 -4/-3 -3 |","a":"-3/-2/-3 -4./-3.","d":68,"v":7,"c":1,"e":"Christ, the Father’s Splendor","n":"","q":"Mode VIII, melody 112","r":""},
+"8424":{"m":"0 0/1 1 1/0 3 2 1 0. , 3 4 5 4/3 4 4/5 5./4. ; 3 4 5 4 3/2 3/4/3 1. 1. , 1/4 3 3/2 1/2 2 1 0. : 0 1 3 1 2 3 4 3. , 5 4 3/2 3/4/3 1 0/1 1. |","a":"1/2/1 0./1.","d":62,"v":5,"s":"Liber Hymnarius, 1983, p. 31"},
+"b24":{"m":"4 4 3 2 1 3/5/4 3/4 4 , 4 5/6~/7/6 5/4 5/6 4 5 4 3 ; 3 4 3 4 5 7 4 5/6/5 , 5 5 4 2 3 5/4 3/4 4 |","a":"4/5/4 3./4.","d":58,"v":5,"c":1,"e":"From Jesse’s Stock a Bloom Has Sprung","n":"","q":"Mode VIII, melody 109","r":""},
+"b21":{"m":"-2 -2/-2/-3 -5/-6 -3/-2 0 0/-1 -2/-1 -1 , 1 1/0 -1 0/-1 -2 -1/-2 -3/-2 -2 ; 1 1 -1 1/1/2 1 0 -1 -2/-1/-2/-3 , -1 0/1 -1 0/-1 -2 -1/-2 -3/-2 -2 |","a":"-2/-1/-2 -3./-2.","d":68,"v":5,"c":1,"e":"The Gate for Christ, So Full of Grace","n":"","q":"Mode II, melody 30","r":""},
+"b0":{"m":"1 2 3 4/5 1 2/3~/4 3/2 2 ; 4 5/7 7 7/6 5/4 5/6 6 6 : 5 5/7/8 7 7/6 5/4 5/6/5 4/3 2/3~/4/5 ; 1 2 3 5/6 5 4/3/4 3/2 2 |","a":"2/3/2 1./2.","d":58,"v":7,"c":1,"e":"All You Who Long to See the Christ","n":"62","q":"Mode III, melody 53","r":"This hymn is also used for Vespers I on Epiphany."},
+"b25":{"m":"1 2 3 4/5 1 2/3~/4 3/2 2 ; 4 5/7 7 7/6 5/4 5/6 6 6 : 5 5/7/8 7 7/6 5/4 5/6/5 4/3 2/3~/4/5 ; 1 2 3 5/6 5 4/3/4 3/2 2 |","a":"2/3/2 1./2.","d":58,"v":5,"c":1,"e":"Why, Wicked Herod, Should You Fear","n":"","q":"Mode III, melody 53","r":"For Vespers I on Epiphany use hymn 62."},
+"b26":{"m":"-4 -3/-2 0 0 -3 -2 -4 -3 , 0 0/-1 -2 0 -3 -2/-3 -4/-3 -3 ; 0 0 1 2 0 1 0 -2_/-3_ , -3 -3 -4 -5 -4 -2/-3 -4/-3 -3 |","a":"-3/-2/-3 -4./-3.","d":68,"v":5,"c":1,"e":"O Christ, Resplendent as the Day","n":"","q":"Mode VIII, melody 97","r":""},
+"8702":{"m":"-6 -5 -4 -3/-2 -6 -5/-4~/-3 -4/-5 -5. ; -3 -2/0 0 0/-1 -2/-3 -2/-1 -1 -1. : -2 -2/0/1 0 0/-1 -2/-3 -2/-1/-2 -3/-4 -5/-4~/-3/-2. ; -6 -5 -4 -2 -2/-1/-2 -3/-4/-3 -4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":7,"s":"Liber Hymnarius, 1983, p. 38"},
+"b1":{"m":"-4 -3/-2 0 0 -3 -2 -4 -3 , 0 0/-1 -2 0 -3 -2/-3 -4/-3 -3 ; 0 0 1 2 0 1 0 -2_/-3_ , -3 -3 -4 -5 -4 -2/-3 -4/-3 -3 |","a":"-3/-2/-3 -4./-3.","d":68,"v":4,"c":1,"e":"We Keep the Order of the Day","n":"","q":"Mode VIII, melody 97","r":""},
+"16819":{"m":"-3 -3 -2/-1 -1 -2/-3 -2/-1~/0/-1 -2/-3 -3. ; -3 -1 0 1 1/2/1 -1 0/1 1. : -1 1 1/2 2 1 0/-1 -2/-3 -2/-1~/0/-1. ; -3 -2/0 0 0/-1 -2/-3 -2/-1~/0/-1 -2/-3 -3. |","a":"","d":67,"v":4,"s":"Liber Hymnarius, 1983, p. 214"},
+"16829":{"m":"-3 -3 -2/-1 -1 -2/-3 -2/-1~/0/-1 -2/-3 -3. ; -3 -1 0 1 1/2/1 -1 0/1 1. : 0 1 1/2 2 1 0/-1 -2/-3 -2/-1~/0/-1. ; -3 -2/0 0 0/-1 -2/-3 -2/-1~/0/-1 -2/-3 -3. |","a":"","d":67,"v":4,"s":"Liber Hymnarius, 1983, p. 215"},
+"b2":{"m":"5 5/5/4 2/1 4 5 5/6 5/4 5 , 2 2/5 4 4/3 1 2/3/4 3/2 2 ; 2/1 0 2 4 5 5/6 5/4 5 , 2 2/5 4 4/3 1 2/3/4 3/2 2 |","a":"2/3/2 1./2.","d":60,"v":5,"c":1,"e":"The Father’s Sole-begotten Son","n":"","q":"Mode IV, melody 64","r":""},
+"b3":{"m":"1/5 4 5 7/6 5/5 4 5 5 , 5/4 2/4 3 2/1 1/4 5/4 3 2 ; 1/5 5 4/7 7/7/6 5/4 3 4 5/4/3/2/1 , 3/4 5 3 4/3 2/1 4/5/4 3/2 1 |","a":"1/2/1 0./1.","d":60,"v":5,"c":1,"e":"As John Fulfilled His Sacred Charge","n":"","q":"Mode I, melody 17","r":""},
+"9665":{"m":"-2 -2/-2/-3 -5/-6 -3 -2 -2/-1 -2/-3 -2_ , -5 -5/-2 -3 -3/-4 -6 -5/-4/-3 -4/-5 -5. ; -5/-6 -7 -5 -3 -2 -2/-1 -2/-3 -2_ , -5 -5/-2 -3 -3/-4 -6 -5/-4/-3 -4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 46"},
+"4475":{"m":"1/0 1 3/2 3 1/2 1 0/1 1 , 3/2 3/4 4/3 1 3 1/2 1/0 0 ; 0 1 3 3/2 1 3 3/4 4 , 0/1 3/4 2 3/2 1 2/1 0/1 1 |","a":"1/2/1 0/1","d":63,"v":5,"s":"Antiphonale Romanum II, 2009"},
+"16932":{"m":"-4 -3/-2 -2 -2 -3/-4 -3 -3/-2 -2_ , -3 -5 -4 -3 -4/-5 -6 -7/-5 -5. ; -5 -3 -3/-2 -2/-3 -5/-6 -4 -5/-6 -6_/-5 , -7 -5 -4/-3 -5 -6/-7 -6/-5 -5/-6 -6. |","a":"","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 52"},
+"16934":{"m":"0/1 1 2/3 4 3/2 1 0/1 1. , 1/0 3 4 5/4 3 4/3/2 1/2 2. ; 4 4/5 4 4/3 1/2 3/4/3 1/0 0. , 0/1 1 2/3 4 3/2 1/2/1 0/1 1. |","a":"1/2/1 0./1.","d":62,"v":5,"s":"Liber Hymnarius, 1983, p. 55"},
+"7263":{"m":"2 2 1/0 1 2 3 2 1 , 1 1 3 2 0 1 3 2 ; 3 4 3 2 1 3 2 1 , 2 2 1/0 1 2 3 2 1 |","a":"1/2/1 0/1","d":63,"v":4,"s":"Liber Hymnarius, 1983, p. 56"},
+"7264":{"m":"2 2 1/0 1 2 3 2 1 , 1 1 3 2 0 1 3 2 ; 3 4 3 2 1 3 2 1 , 2 2 1/0 1 2 3 2 1 |","a":"1/2/1 0/1","d":63,"v":4,"s":"Liber Hymnarius, 1983, p. 57"},
+"7265":{"m":"2 2 1/0 1 2 3 2 1 , 1 1 3 2 0 1 3 2 ; 3 4 3 2 1 3 2 1 , 2 2 1/0 1 2 3 2 1 |","a":"1/2/1 0/1","d":63,"v":4,"s":"Liber Hymnarius, 1983, p. 57"},
+"19804":{"m":"2 2 1/0 1 2 3 2 1_ , 1 1 3 2 0 1 3 2. ; 3 4 3 2 1 3 2 1_ , 2 2 1/0 1 2 3 2 1. |","a":"1/2/1 0./1.","d":63,"v":4,"s":"Liber Hymnarius, 1983, p. 51"},
+"4686":{"m":"2 2 1/0 1 2 3 2 1_ , 1 1 3 2 0 1 3 2. ; 3 4 3 2 1 3 2 1_ , 2 2 1/0 1 2 3 2 1. |","a":"2/3/2 1./2.","d":63,"v":5,"s":"Liber Hymnarius, 1983, p. 51"},
+"16931":{"m":"-4 -5 -3 -2/-3 -4 -3/-2 -3/-4/-5 -5_ , -6 -6/-2 -2 -2 -2/-3 -3/-1 -2/-3 -3./-2. ; -2 -2 -3 -2/-3 -4 -3 -4/-5 -6_ , -4 -5 -3 -2/-3 -4 -3/-2 -3/-4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 49"},
+"16933":{"m":"-4 -3/-2 -2 -2 -3/-4 -3 -3/-2 -2_ , -3 -5 -4 -3 -4/-5 -6 -7/-5 -5. ; -5 -3 -3/-2 -2/-3 -5/-6 -4 -5/-6 -6_/-5 , -7 -5 -4/-3 -5 -6/-7 -6/-5 -5/-6 -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":4,"s":"Liber Hymnarius, 1983, p. 54"},
+"7266":{"m":"-2 0/1 1 1/2 1 0/1 1 1_ , 0 2 1 3 2 1/0/2 0 1. ; 0 1/2 2 2/0 1 1 0 -1_/-2_ , -2 0/1 1 1/2 1 0/1 1 1. |","a":"1/2/1 0./1.","d":65,"v":5,"s":"Liber Hymnarius, 1983, p. 56"},
+"19794":{"m":"-7 -6/-5 -4 -5/-6/-7 -6 -6/-5/-6 -7 -8./-9. ; -6 -6 -5 -7/-9 -7 -8/-7 -9/-10 -10./-9. : -9 -9 -7 -9/-10 -7 -6/-5 -6 -6./-7. ; -7 -6/-5~/-4/-5/-6 -5 -7/-9 -7 -8/-7 -9/-10 -10./-9. |","a":"-9/-8/-9 -10./-9.","d":79,"v":7,"s":"Liber Hymnarius, 1983, p. 58"},
+"17737":{"m":"-6 -5 -3/-2 -2/-3 -2 0 0/-1 -2/-3 , -1 0 1/2 -2/-3 0 -1/-2 -2 ; -2 -2/0/-1 -3 -3/-5 -4 -6/-7 -6/-5 -5/-4/-5 , -6 -6/-2 -2/-3 -5/-6 -4 -5/-6 -6 : -2 -2/0/-1 -3 -3/-5 -4 -6/-7 -6/-5 -5/-4/-5 , -6 -6/-2 -2/-3 -5/-6 -4 -5/-6 -6 |","a":"-6/-5/-6 -7/-6","d":72,"v":6,"s":"Solesmes, 2019"},
+"19795":{"m":"-6 -5 -3/-2 -2/-3 -2 0 0/-1 -2_/-3_ , -1 0 1/2 -2/-3 0 -1/-2 -2. ; -2 -2/0/-1 -3 -3/-5 -4 -6/-7 -6/-5 -5/-4/-5. , -6 -6/-2 -2/-3 -5/-6 -4 -5/-6 -6. : -2 -2/0/-1 -3 -3/-5 -4 -6/-7 -6/-5 -5/-4/-5. , -6 -6/-2 -2/-3 -5/-6 -4 -5/-6 -6. |","a":"-6/-5/-6 -7./-6.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 63"},
+"17766":{"m":"2 2 1/0 1 2 3 2 1 , 1 1 3 2 0 1 3 2 ; 3 4 3 2 1 3 2 1 , 2 2 1/0 1 2 3 2 1 |","a":"1/2/1 0/1","d":63,"v":5,"s":"Solesmes, 2019"},
+"17778":{"m":"-7 -5 -3 -3 -3/-2 -3 , -4 -5 -6 -7 -7 ; -7 -5 -3 -3 -3/-2 -3 , -4 -5 -6 -7 -7 : -3 -3 -2/-1 0 0/-1 -3 , -2 -3 -4 -5 -6 ; -5 -3 -4 -5 -6/-7 -6 , -5 -7 -6 -7 -7 |","a":"-7/-6/-7 -8/-7","d":74,"v":3,"s":"Antiphonale Romanum II, 2009"},
+"17854":{"m":"0 1 2/3 2 1/0 1 2 1 , 1 2 3 4/3 2 1/2~/3 3/2 2 ; 2 4 4/5 5/4 3/2 1/2~/3 3/2 2 , 0 1 2/3 2 1/0 1/2 2/1 1 |","a":"1/2/1 0./1.","d":62,"v":5,"s":"Solesmes, 2019"},
+"17747":{"m":"-3 -3 -4 -5 -4 -2/-3 -4/-3 -3 , -3/-2 -1 0 -2 -1 -3 -4/-3 -3 ; 0 -2 -1 -3 -2/-3 -4 -3/-2 -2 , -2/-3 -5 -4 -2 -1/-2 -3 -4/-3 -3 |","a":"-3/-2/-3 -4/-3","d":72,"v":6,"s":"Antiphonale Romanum I, 2020"},
+"19352":{"m":"-3 -3 -4 -5 -4 -2/-3 -4/-3 -3. , -3/-2 -1 0 -2 -1 -3 -4/-3 -3. ; 0 -2 -1 -3 -2/-3 -4 -3/-2 -2. , -2/-3 -5 -4 -2 -1/-2 -3 -4/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 72"},
+"4502":{"m":"-2 0 -2/-3 0/-1 0/1 0 -1 -2 , -2 -2/-3 -5/-4 -3 -5/-3 -4 -5 -6 ; -5 -5 -6/-7 -3 -3/-2 0 0 -1/-2 , 0/1 0 -2/-3 -1 -2/-1 -2 -2 -3 |","a":"-3/-2/-3 -4/-3","d":72,"v":8,"s":"Antiphonale Romanum II, 2009"},
+"15086":{"m":"-5 -3 -2 -2 -3 -2/-1~/0 -1 -1_/-2_ , -2/-1~/0 -1 -2 -2 -3 -2 -4/-3 -3. ; -2/-1~/0 -1 -2 -2 -3 -1 -3/-2 -2./-3. , -2 -2 -3 -4 -3/-2/-3 -4 -6/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":7,"s":"Liber Hymnarius, 1983, p. 79"},
+"15087":{"m":"-3 -2 -3 -2 -1 0 -2 -1 , -1 -1 0 -2 -3 -2 0 -1/0~/1/0/-1 ; -2 -1 0 1 -1 0 0 -1 , -2 -1 0 -1 -2 -1 -2 -3 |","a":"-3/-2/-3 -4/-3","d":70,"v":6,"s":"Liber Hymnarius, 1983, p. 82"},
+"15088":{"m":"-3 -2 -3 -2 -1 0 -2 -1 , -1 -1 0 -2 -3 -2 0 -1/0~/1/0/-1 ; -2 -1 0 1 -1 0 0 -1 , -2 -1 0 -1 0 -1 -2 -3 |","a":"-3/-2/-3 -4/-3","d":70,"v":4,"s":"Liber Hymnarius, 1983, p. 85"},
+"15089":{"m":"-3 -2 -3 -2 -1 0 -2 -1 , -1 -1 0 -2 -3 -2 0 -1/0~/1/0/-1 ; -2 -1 0 1 -1 0 0 -1 , -2 -1 0 -1 0 -1 -2 -3 |","a":"-3/-2/-3 -4/-3","d":70,"v":4,"s":"Liber Hymnarius, 1983, p. 86"},
+"15090":{"m":"-3 -2 -3 -2 -1 0 -2 -1 , -1 -1 0 -2 -3 -2 0 -1/0~/1/0/-1 ; -2 -1 0 1 -1 0 0 -1 , -2 -1 0 -1 0 -1 -2 -3 |","a":"-3/-2/-3 -4/-3","d":70,"v":4,"s":"Liber Hymnarius, 1983, p. 87"},
+"15084":{"m":"-2 -2 -2 -2/-3 -4 -3 -3/-2 -2 , -6 -6 -3 -4/-5 -6 -5 -6 -7 ; -6 -4 -6 -5 -4 -3 -4 -3/-2/-3 , -4 -5 -3 -4/-5 -7 -5/-4 -6 -6 |","a":"-6/-5/-6 -7/-6","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 77"},
+"4541":{"m":"-4/-4/-5 -6/-7 -5/-6 -3 -4/-5 -6 -6/-5 -5 , -3 -3 -2/0 -2 -3/-2/-3 -5 -4 -3 ; -3 -2 -4 -3 -4/-5/-6 -5 -4 -3 , -3 -3 -2/0 -2 -3/-4 -3 -3/-4/-5 -5 |","a":"-5/-4/-5 -6/-5","d":72,"v":7,"s":"Liber Hymnarius, 1983, p. 76"},
+"10293":{"m":"-3/-2 -5 -4/-3 -3 -3/-2/-3 -5 -4/-3 -3 , -3 -2 0 0/-1 -2 -3 -3/-2 -2 ; -2/0 -1 -2 -2/-1~/0 -2/-3 -4 -3/-2 -2 , -3 -4 -3/-2 -2 -3 -5 -4/-3 -3 |","a":"-3/-2/-3 -4/-3","d":72,"v":7,"s":"Liber Hymnarius, 1983, p. 81"},
+"7291":{"m":"-6 -7 -6 -4 -4/-3 -4 -5 -6_ , -4 -3/-2 -3 -5/-6 -5 -4/-6 -7 -6. ; -4 -3 -2 -2/0 -3 -4/-5 -6 -6_/-3 , -3 -7 -6 -5 -4/-5 -6 -7/-6 -6. |","a":"-6/-5/-6 -7./-6.","d":72,"v":7,"s":"Liber Hymnarius, 1983, p. 83"},
+"4515":{"m":"-4 -5/-4~/-3/-2 -3 -4/-6 -5 -4/-3 -4/-5 -5. ; -3 -2/0 -2 -3/-4 -3 -3 -4 -5./-6. : -7/-6 -6 -6/-7 -6 -4/-5 -6/-5 -5 -5. ; -3 -3/-2 -3 -4/-6 -5 -4/-3 -4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 88"},
+"8704":{"m":"-3 -3/-2~/-1/-2 -3/-4 -2/-3 -2/-1~/0/-1 -2/-3 -4/-3 -3. ; -3 -1/-2 0/1 1 0/-1 -2/-3 -2/0 0. : 0 -2 -1 -3 -3/-2 -2/-3 -4/-3 -3. ; -4 -2/-3 -2/0 0/-1 -2/-3 -2/-3 -4/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":70,"v":8,"s":"Liber Hymnarius, 1983, p. 92"},
+"15200":{"m":"-6/-2/-1 -2/-3 -2 0/-1/-2 -3 -2 -3/-4 -5/-3/-2 ; -6/-2 -3/-4/-2 -3 -4/-5 -6/-5 -3 -4 -5/-6 : -2/-1 -2/-3 -2/0 -1/-2/-3 -2 -3/-4/-4/-5 -6 -2 ; -2/-1 -2/-3/-4 -3/-3/-4 -5/-6/-7 -6 -5/-4 -6 -6 |","a":"-6/-5/-6 -7/-6","d":72,"v":7,"s":"Liber Hymnarius, 1983, p. 94"},
+"14258":{"m":"-3 -2 -3/-4 -3 -2/-3 0 1 0. ; 0 -3 -2 0 1/0 1 2 1. : 0 1/2 0/-1 -2/-3 0/1 -3 -2 0. ; -1/0 -2 -3/-4 -2 -2/-1/-2 -3 -4/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":69,"v":6,"s":"Liber Hymnarius, 1983, p. 90"},
+"15367":{"m":"-5 -3 -2 -3 0 -1 -2 -3. ; -2 -1 -3 -5 -4 -5 -6/-5 -3. ; -2 -1 -2 -3 -4 -3 -3. | -5 -3 -2 -3 0 -1 -2 -3. ; -2 -1 -3 -5 -4 -5 -6/-5 -3. ; -2 -1 -2 -3 -4 -3 -3. | 1 0 1 -1 0 -2 -4 -3. ; -3 -1 1 1 2 0 1 1. ; 2 3 4 3 2/1 0 1 1. ; 1 -1 0 -2/-3 -4 -3 -3. | 1 0 1 -1 0 -2 -4 -3. ; -3 -1 1 1 2 0 1 1. ; 2 3 4 3 2/1 0 1 1. ; 1 -1 0 -2/-3 -4 -3 -3. | -3 -3 -2 -3 -1 0 1/2 1. ; 2 3 2 1 2 -1/-2 0 1. ; -3 -1 1 1 2 0 1 1. ; 1 2 0 -2 0 -1 -2 -3. ; -4 -2 0/1 -3 -2 -3 -3. | -3 -3 -2 -3 -1 0 1/2 1. ; 2 3 2 1 2 -1/-2 0 1. ; -3 -1 1 1 2 0 1 1. ; 1 2 0 -2 0 -1 -2 -3. ; -4 -2 0/1 -3 -2 -3 -3. |","a":"","d":69,"v":0,"s":"Liber Hymnarius, 1983, p. 98"},
+"17804":{"m":"-7/-6 -6/-2/-1 -2 -2 -2/-3 -3/-2 -3 -3/-4 ; -2 -2 -3 -4/-5 -6 -5/-4 -6/-7 -7/-6 : -9 -7/-6 -6 -6/-4 -4/-6 -5 -6 -7 ; -3 -3 -4 -3/-2/-3 -5/-6 -5/-4 -6/-7 -7/-6 |","a":"-6/-5/-6 -7/-6","d":75,"v":7,"s":"Solesmes, 2019"},
+"17812":{"m":"-6 -6 -6/-4 -6 -6/-7 -4 -3/-2 -2 , -2/-3 0 0/1 0 0/-1 -2 -3/-2 -2 ; -6 -2 -2/-1/-2 -3 -3/-5 -4 -5/-6 -6/-5 , -7 -5/-6 -3 -3/-2/-3 -4/-5 -6 -7/-6 -6 |","a":"-6/-5/-6 -7/-6","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 101"},
+"17810":{"m":"-6 -6 -6/-4 -6 -6/-7 -4 -3/-2 -2 , -2/-3 0 0/1 0 0/-1 -2 -3/-2 -2 ; -6 -2 -2/-1/-2 -3 -3/-5 -4 -5/-6 -6/-5 , -7 -5/-6 -3 -3/-2/-3 -4/-5 -6 -7/-6 -6 |","a":"-6/-5/-6 -7/-6","d":72,"v":4,"s":"Liber Hymnarius, 1983, p. 103"},
+"17811":{"m":"-6 -6 -6/-4 -6 -6/-7 -4 -3/-2 -2 , -2/-3 0 0/1 0 0/-1 -2 -3/-2 -2 ; -6 -2 -2/-1/-2 -3 -3/-5 -4 -5/-6 -6/-5 , -7 -5/-6 -3 -3/-2/-3 -4/-5 -6 -7/-6 -6 |","a":"-6/-5/-6 -7/-6","d":72,"v":4,"s":"Liber Hymnarius, 1983, p. 104"},
+"15453":{"m":"-3/-2 -3/-4 -6 -5 -4 -3/-2 -2 -3. , -3/-2 -3/-4 -6 -5 -4 -3/-2 -2 -3. ; -2 0 -1/0 -2 -3/-4 -3/-2 -3/-4 -5_ , -3 -4/-5 -6 -5 -4 -3/-2 -2 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 105"},
+"15454":{"m":"-2_ -3 -2 -3/-4 -5. , -5 -3 -5 -4 -5. -6. ; -6 -6 -6/-2 -2 -2_/-3_/0_ -1 -2 -3 -2 -3/-4 -5. : -4_ -5 -3 -3/-2/-3/-5/-4 -6. , -5 -3 -5 -4 -5/-6 -7_ , -4_ -5 -3 -4/-5 -6. |","a":"-6/-5/-6 -7./-6.","d":72,"v":4,"s":"Liber Hymnarius, 1983, p. 107"},
+"15455":{"m":"-6/-5/-4/-6 -6/-7 -7/-6 -6. -6. , -4 -5 -6 -5 -5. -6. ; -6/-2/-1 -2 -2 -2/-3 -3_/-2 -4 -3/-2 -3 -4/-3 -3/-4/-5 -6. : -6/-3 -4/-5 -6/-7 -6/-6 -7. , -4/-5 -4/-3 -4/-5 -6/-7 -6/-5 -5_/-6_ , -6/-5/-4/-6 -6/-7 -7/-6 -6. -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 108"},
+"8671":{"m":"-2 -2 -2 -3 0 0 1/2 2. , 2/3~/4 3 3 2 1 3 2/1/0. : 0 1 3 2 1 0 1 1. , 1 2 0 -1 -2 1 1./-3. : -3 -2 0 -2 0 1 1 0. , 1 2 0 1/0 -2 -3/-2 -2. |","a":"0/-2 -3./-2.","d":65,"v":6,"s":"Liber Hymnarius, 1983, p. 110"},
+"16418":{"m":"-6/-2/-1 -2 -2/-3 -2/-1~/0 -1/-2/-3 -2 , -2 -4 -3 -3 -4 -5 ; -4 -3 -4/-3/-2 -2/-3 -4 -5/-6 , -5/-4 -6 -7 -5/-4 -6 -6 ; -2 -1 0/-1 -3 -2 -3 -1/-2 -1 0/-1 -2 -3/-2 -2 , -6/-2/-1 -2 -2/-3/-4/-3 -4/-5 -6 -4 -3/-4 -5/-6 |","a":"-6/-5/-6 -7/-6","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 113"},
+"15553":{"m":"-3 -3/-2~/-1/-2 -3/-4 -2/-3 -2/-1~/0/-1 -2/-3 -4/-3 -3. ; -3 -1/-2 0/1 1 0/-1 -2/-3 -2/0 0. : 0 -2 -1 -3 -3/-2 -2/-3 -4/-3 -3. ; -4 -2/-3 -2/0 0/-1 -2/-3 -2/-3 -4/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":70,"v":6,"s":"Liber Hymnarius, 1983, p. 115"},
+"10383":{"m":"-6/-2 -2/-3 -2 -3 -4/-5 -3 -3 -2. , -2/0 0/-1 -3/-2 -2/-3 -4/-5 -3 -3 -2. ; -6 -4 -5 -3/-2/-3 -4/-5 -6/-7 -6/-5 -5_ , -3 -4/-3/-2 -2/-3 -4/-5 -7 -5/-4 -6. -6. |","a":"-6/-5/-6 -7./-6.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 117"},
+"8129":{"m":"-6/-2 -2/-3 -2 -3 -4/-5 -3 -3 -2. , -2/0 0/-1 -3/-2 -2/-3 -4/-5 -3 -3 -2. ; -6 -4 -5 -3/-2/-3 -4/-5 -6/-7 -6/-5 -5_ , -3 -4/-3/-2 -2/-3 -4/-5 -7 -5/-4 -6 -6. |","a":"-6/-5/-6 -7./-6.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 119"},
+"8737":{"m":"-5/-6 -3 -2/0 0/0/-1 -2/-3 -2/-1 -2/-3 -3. , -3 -1/0/1 0 0/-1 -2/-3 -2 -3/-4 -5./-6. ; -6/-2 -2 -3 -2/-1~/0/-1 -2/-3 -2/-1 -2/-3 -3. , -2 -2 -3 -4/-5 -6 -5/-4/-3 -4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":7,"s":"Liber Hymnarius, 1983, p. 120"},
+"11361":{"m":"-6/-2 -3 -2 0/-1 -2/-2 -3 -2 -2. , -2/-3 -5 -3/-4 -5/-6 -6/-3 -2/-3 -4 -5. ; -6/-2 -2 -3/0 0/0/-1 -2/-3 -4 -3 -2/-3/-4/-5/-6. , -4/-3 -2 -4 -3/-4 -5/-6 -3/-2/-3 -4/-5 -6. |","a":"-6/-5/-6 -7./-6.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 122"},
+"16104":{"m":"-2 -2 -2 -2 -6 -4 -5 -6 , -2 -2 -1 -3 -2 0 -1 -2 ; -2 -1 0 1 0 -2 0 -1/-2/-3 , -2 -2 -1 -3 -5 -3 -2 -2 |","a":"-6/-5/-6 -7/-6","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 124"},
+"16110":{"m":"-6/-4 -5/-6 -5 -3 -3 -5/-4 -5/-6 -6 , -5 -3 -2 -2 -3 -2/0 -1/-2/-3 -2 ; -3 -4/-5 -6 -5/-6 -7 -6 -6 -5 , -6/-2/-1/-3 -2 -6 -5 -3 -4/-5 -6 -5 |","a":"-5/-4/-5 -6/-5","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 125"},
+"7367":{"m":"-4 -5 -3 -2/-3 -4 -3/-2 -3/-4/-5 -5_ , -6 -6/-2 -2 -2 -2/-3 -3/-1 -2/-3 -3./-2. ; -2 -2 -3 -2/-3 -4 -3 -4/-5 -6_ , -4 -5 -3 -2/-3 -4 -3/-2 -3/-4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 181"},
+"4556":{"m":"-6 -5 -4 -3 -5/-3 -4 -5 -4_ , -6 -5 -4 -3 -5/-3 -4 -5 -6/-5/-6. ; -5 -7 -5 -3/-2 -2/-1 -2 -3 -2_ , -4 -2 -2 -3 -5/-4 -3 -4 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 182"},
+"15628":{"m":"-6 -5 -4 -3 -5/-3 -4 -5 -4_ , -6 -5 -4 -3 -5/-3 -4 -5 -6/-5/-6. ; -5 -7 -5 -3/-2 -2/-1 -2 -3 -2_ , -4 -2 -2 -3 -5/-4 -3 -4 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 183"},
+"19477":{"m":"-7 -7 -6 -5 -4 -5 -6 -5_ , -5 -6 -3 -3 -6 -5 -4 -5. ; -6 -5 -6 -5 -6 -8 -7 -6_ , -6 -5 -6 -7 -8 -7/-6 -7/-8 -9. |","a":"-9/-8/-9 -10./-9.","d":77,"v":9,"s":"Liber Hymnarius, 1983, p. 184"},
+"15605":{"m":"-3 -2/0 0 0/-1 -2/-3 0 1/0 -1/-2/-3_ , 0 1/2/1 2 0/-2 -1 -1 -2/-3 -3. ; -3 -2/0 0 0/-1 -2/-3 0 1/0 -1/-2/-3_ , 0 1/2/1 2 0/-2 -1 -1 -2/-3 -3. |","a":"-3/-2/-3 -4/-3.","d":69,"v":5,"s":"Liber Hymnarius, 1983, p. 188"},
+"15627":{"m":"-6 -5 -4 -3 -5/-3 -4 -5 -4_ , -6 -5 -4 -3 -5/-3 -4 -5 -6/-5/-6. ; -5 -7 -5 -3/-2 -2/-1 -2 -3 -2_ , -4 -2 -2 -3 -5/-4 -3 -4 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 190"},
+"15607":{"m":"-6 -5 -4 -3 -5/-3 -4 -5 -4_ , -6 -5 -4 -3 -5/-3 -4 -5 -6/-5/-6. ; -5 -7 -5 -3/-2 -2/-1 -2 -3 -2_ , -4 -2 -2 -3 -5/-4 -3 -4 -5. |","a":"-5/-4/-5 -6/-5.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 190"},
+"15608":{"m":"-2 -2 -2 -2 -2 -2/-1 -2 -2_ , -2 -2 -2 -3 -4 -3/-2 -3 -3. ; -4 -2 -2 -3 -4 -3 -3 -2_ , -3 -3 -3 -4 -6 -4 -5 -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":8,"s":"Liber Hymnarius, 1983, p. 191"},
+"15611":{"m":"-6 -4 -3 -3 -4 -2 -3 -3_ , -6 -4 -3 -3 -4 -2 -3 -3. ; -2 0/1 0 0 -3 -2 -3 -3_ , -6 -4 -3 -3 -4 -2 -3 -3. |","a":"-3/-2/-3 -4/-3","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 195"},
+"15616":{"m":"-6 -5 -4 -3 -5/-3 -4 -5 -4_ , -6 -5 -4 -3 -5/-3 -4 -5 -6/-5/-6. ; -5 -7 -5 -3/-2 -2/-1 -2 -3 -2_ , -4 -2 -2 -3 -5/-4 -3 -4 -5. |","a":"-5/-4/-5 -6/-5.","d":74,"v":4,"s":"Liber Hymnarius, 1983, p. 196"},
+"15617":{"m":"-6 -5 -4 -3 -5/-3 -4 -5 -4_ , -6 -5 -4 -3 -5/-3 -4 -5 -6/-5/-6. ; -5 -7 -5 -3/-2 -2/-1 -2 -3 -2_ , -4 -2 -2 -3 -5/-4 -3 -4 -5. |","a":"-5/-4/-5 -6/-5.","d":74,"v":4,"s":"Liber Hymnarius, 1983, p. 196"},
+"15629":{"m":"-2 -2 -2 -2 -2 -2/-1 -2 -2_ , -2 -2 -2 -3 -4 -3/-2 -3 -3. ; -4 -2 -2 -3 -4 -3 -3 -2_ , -3 -3 -3 -4 -6 -4 -5 -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 197"},
+"15635":{"m":"-6 -4 -3 -3 -4 -2 -3 -3_ , -6 -4 -3 -3 -4 -2 -3 -3. ; -2 0/1 0 0 -3 -2 -3 -3_ , -6 -4 -3 -3 -4 -2 -3 -3. |","a":"-3/-2/-3 -4/-3","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 198"},
+"15618":{"m":"-6 -5 -4 -3 -5/-3 -4 -5 -4_ , -6 -5 -4 -3 -5/-3 -4 -5 -6/-5/-6. ; -5 -7 -5 -3/-2 -2/-1 -2 -3 -2_ , -4 -2 -2 -3 -5/-4 -3 -4 -5. |","a":"-5/-4/-5 -6/-5.","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 198"},
+"15619":{"m":"-6 -5 -4 -3 -5/-3 -4 -5 -4_ , -6 -5 -4 -3 -5/-3 -4 -5 -6/-5/-6. ; -5 -7 -5 -3/-2 -2/-1 -2 -3 -2_ , -4 -2 -2 -3 -5/-4 -3 -4 -5. |","a":"-5/-4/-5 -6/-5.","d":74,"v":4,"s":"Liber Hymnarius, 1983, p. 199"},
+"15630":{"m":"-2 -2 -2 -2 -2 -2/-1 -2 -2_ , -2 -2 -2 -3 -4 -3/-2 -3 -3. ; -4 -2 -2 -3 -4 -3 -3 -2_ , -3 -3 -3 -4 -6 -4 -5 -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 199"},
+"15636":{"m":"-6 -4 -3 -3 -4 -2 -3 -3_ , -6 -4 -3 -3 -4 -2 -3 -3. ; -2 0/1 0 0 -3 -2 -3 -3_ , -6 -4 -3 -3 -4 -2 -3 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 200"},
+"15620":{"m":"-6 -5 -4 -3 -5/-3 -4 -5 -4_ , -6 -5 -4 -3 -5/-3 -4 -5 -6/-5/-6. ; -5 -7 -5 -3/-2 -2/-1 -2 -3 -2_ , -4 -2 -2 -3 -5/-4 -3 -4 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 201"},
+"15621":{"m":"-6 -5 -4 -3 -5/-3 -4 -5 -4_ , -6 -5 -4 -3 -5/-3 -4 -5 -6/-5/-6. ; -5 -7 -5 -3/-2 -2/-1 -2 -3 -2_ , -4 -2 -2 -3 -5/-4 -3 -4 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 201"},
+"15631":{"m":"-2 -2 -2 -2 -2 -2/-1 -2 -2_ , -2 -2 -2 -3 -4 -3/-2 -3 -3. ; -4 -2 -2 -3 -4 -3 -3 -2_ , -3 -3 -3 -4 -6 -4 -5 -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 202"},
+"15637":{"m":"-6 -4 -3 -3 -4 -2 -3 -3_ , -6 -4 -3 -3 -4 -2 -3 -3. ; -2 0/1 0 0 -3 -2 -3 -3_ , -6 -4 -3 -3 -4 -2 -3 -3. |","a":"-3/-2/-3 -4/-3","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 202"},
+"15622":{"m":"-6 -5 -4 -3 -5/-3 -4 -5 -4_ , -6 -5 -4 -3 -5/-3 -4 -5 -6/-5/-6. ; -5 -7 -5 -3/-2 -2/-1 -2 -3 -2_ , -4 -2 -2 -3 -5/-4 -3 -4 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 203"},
+"15623":{"m":"-6 -5 -4 -3 -5/-3 -4 -5 -4_ , -6 -5 -4 -3 -5/-3 -4 -5 -6/-5/-6. ; -5 -7 -5 -3/-2 -2/-1 -2 -3 -2_ , -4 -2 -2 -3 -5/-4 -3 -4 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":4,"s":"Liber Hymnarius, 1983, p. 204"},
+"15632":{"m":"-2 -2 -2 -2 -2 -2/-1 -2 -2_ , -2 -2 -2 -3 -4 -3/-2 -3 -3. ; -4 -2 -2 -3 -4 -3 -3 -2_ , -3 -3 -3 -4 -6 -4 -5 -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 204"},
+"15638":{"m":"-6 -4 -3 -3 -4 -2 -3 -3_ , -6 -4 -3 -3 -4 -2 -3 -3. ; -2 0/1 0 0 -3 -2 -3 -3_ , -6 -4 -3 -3 -4 -2 -3 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 205"},
+"15625":{"m":"-6 -5 -4 -3 -5/-3 -4 -5 -4_ , -6 -5 -4 -3 -5/-3 -4 -5 -6/-5/-6. ; -5 -7 -5 -3/-2 -2/-1 -2 -3 -2_ , -4 -2 -2 -3 -5/-4 -3 -4 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 206"},
+"15624":{"m":"-6 -5 -4 -3 -5/-3 -4 -5 -4_ , -6 -5 -4 -3 -5/-3 -4 -5 -6/-5/-6. ; -5 -7 -5 -3/-2 -2/-1 -2 -3 -2_ , -4 -2 -2 -3 -5/-4 -3 -4 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 206"},
+"15633":{"m":"-2 -2 -2 -2 -2 -2/-1 -2 -2_ , -2 -2 -2 -3 -4 -3/-2 -3 -3. ; -4 -2 -2 -3 -4 -3 -3 -2_ , -3 -3 -3 -4 -6 -4 -5 -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":4,"s":"Liber Hymnarius, 1983, p. 207"},
+"4637":{"m":"-2 -2/-3 -2 -3/-4 -5/-6/-7 -5/-4 -6 -6. , -2/0 0/-1 -3 -2 -3/-2 -4/-5 -3/-2 -2/-1/-2. ; -2 -2 -3 -4/-5 -6 -6/-5 -6/-7 -7_ , -5 -6/-3 -3/-2/-3 -4 -5/-6/-7 -5/-4 -6 -6. |","a":"-6/-5/-6 -7./-6.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 208"},
+"4610":{"m":"1 0 1 3 4 3 2 1 , 4 4 3 4 5 3 2 1 ; 1 1 2 0 -2 0 1 1 , 1 0 1 3 4 3 2 1 |","a":"1/2/1 0/1","d":65,"v":7,"s":"Liber Hymnarius, 1983, p. 209"},
+"10458":{"m":"-3 -3 -2 -3 -2 -1 -3 -2 -4 -3. , -2 0 -1 -3 -2 -1 -3 -2 -1 -1. ; 0 1 0/-1/-2 -3 -2 -4 -3 -4 -5 -6. , -5 -3 -2 -3. |","a":"","d":72,"v":8,"s":"Liber Hymnarius, 1983, p. 210"},
+"19480":{"m":"-5_ -4 -5 -6/-5 -5_ , -5 -6 -7 -6 -5. -5. ; -5/-6 -7 -5 -3/-2 -3_ , -3 -4 -5 -4 -3/-2 -3. : -3/-2 -1 -2 -3/-2/-3 -5/-4/-3_ , -3 -3 -4 -5 -6/-5 -5_ , -5_ -4 -5 -6/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":3,"s":"Liber Hymnarius, 1983, p. 212"},
+"4267":{"m":"-3/-2 -3/-4 -6 -5 -4 -3/-2 -2 -3 , -3/-2 -3/-4 -6 -5 -4 -3/-2 -2 -3 ; -2 0 -1/0 -2 -3/-4 -3/-2 -3/-4 -5 , -3 -4/-5 -6 -5 -4 -3/-2 -2 -3 |","a":"-3/-2/-3 -4/-3","d":72,"v":3,"s":"Antiphonale Romanum II, 2009"},
+"4615":{"m":"1 0 1 3 4 3 2 1_ , 4 4 3 4 5 3 2 1. ; 1 1 2 0 -2 0 1 1_ , 1 0 1 3 4 3 2 1. |","a":"1/2/1 0/1","d":65,"v":5,"s":"Liber Hymnarius, 1983, p. 217"},
+"16745":{"m":"-6_ -7 -6 -4/-3 -4_ , -3 -2 -3 -4 -3. -2. ; -3/-2 -1 -2 -3/-4 -5_ , -6 -4 -5 -4 -6. -7. : -6_ -7 -6 -4/-3 -4_ , -3 -2 -3 -4 -5. -6. , -4_ -5 -4 -6/-7 -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":4,"s":"Liber Hymnarius, 1983, p. 217"},
+"7502":{"m":"-5 -7 -6 -4 -5/-4 -3 -4 -5_ , -5 -7 -6 -4 -5/-4 -3 -3 -3. ; -3 -4 -3 -2 -3/-4 -3 -4 -5_ , -5 -7 -6 -4 -5/-4 -3 -4 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 218"},
+"15699":{"m":"-6_ -7 -6 -4/-3 -4_ , -3 -2 -3 -4 -3. -2. ; -3/-2 -1 -2 -3/-4 -5_ , -6 -4 -5 -4 -6. -7. : -6_ -7 -6 -4/-3 -4_ , -3 -2 -3 -4 -5. -6. , -4_ -5 -4 -6/-7 -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 223"},
+"4616":{"m":"-6_ -7 -6 -4/-3 -4_ , -3 -2 -3 -4 -3. -2. ; -3/-2 -1 -2 -3/-4 -5_ , -6 -4 -5 -4 -6. -7. : -6_ -7 -6 -4/-3 -4_ , -3 -2 -3 -4 -5. -6. , -4_ -5 -4 -6/-7 -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":3,"s":"Liber Hymnarius, 1983, p. 224"},
+"10445":{"m":"-6_ -7 -6 -4/-3 -4_ , -3 -2 -3 -4 -3. -2. ; -3/-2 -1 -2 -3/-4 -5_ , -6 -4 -5 -4 -6. -7. : -6_ -7 -6 -4/-3 -4_ , -3 -2 -3 -4 -5. -6. , -4_ -5 -4 -6/-7 -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":4,"s":"Liber Hymnarius, 1983, p. 225"},
+"16710":{"m":"-5 -7 -6 -4 -5/-4 -3 -4 -5_ , -5 -7 -6 -4 -5/-4 -3 -3 -3. ; -3 -4 -3 -2 -3/-4 -3 -4 -5_ , -5 -7 -6 -4 -5/-4 -3 -4 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":7,"s":"Liber Hymnarius, 1983, p. 226"},
+"16712":{"m":"-4 -4 -3 -2 -4 -3 -4 -5_ , -3 -4 -4 -5 -6 -4 -3 -4. ; -4 -4 -3 -2 -4 -3 -4 -5 , -3 -4 -4 -5 -6 -4 -5 -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":4,"s":"Liber Hymnarius, 1983, p. 227"},
+"4617":{"m":"-6 -7 -6 -4/-3 -4 , -3 -2 -3 -4 -3 -2 ; -3/-2 -1 -2 -3/-4 -5 , -6 -4 -5 -4 -6 -7 : -6 -7 -6 -4/-3 -4 , -3 -2 -3 -4 -5 -6 , -4 -5 -4 -6/-7 -6 |","a":"-6/-5/-6 -7/-6","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 228"},
+"10444":{"m":"-6_ -7 -6 -4/-3 -4_ , -3 -2 -3 -4 -3. -2. ; -3/-2 -1 -2 -3/-4 -5_ , -6 -4 -5 -4 -6. -7. : -6_ -7 -6 -4/-3 -4_ , -3 -2 -3 -4 -5. -6. , -4_ -5 -4 -6/-7 -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":4,"s":"Liber Hymnarius, 1983, p. 229"},
+"14141":{"m":"-5 -7 -6 -4 -5/-4 -3 -4 -5_ , -5 -7 -6 -4 -5/-4 -3 -3 -3. ; -3 -4 -3 -2 -3/-4 -3 -4 -5_ , -5 -7 -6 -4 -5/-4 -3 -4 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 230"},
+"16746":{"m":"-4 -4 -3 -2 -4 -3 -4 -5_ , -3 -4 -4 -5 -6 -4 -3 -4. ; -4 -4 -3 -2 -4 -3 -4 -5_ , -3 -4 -4 -5 -6 -4 -5 -6. |","a":"-5/-4/-5 -6/-5","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 231"},
+"4618":{"m":"1 0 1 3 4 3 2 1_ , 4 4 3 4 5 3 2 1. ; 1 1 2 0 -2 0 1 1_ , 1 0 1 3 4 3 2 1. |","a":"1/2/1 0./1.","d":65,"v":6,"s":"Liber Hymnarius, 1983, p. 232"},
+"10447":{"m":"1 0 1 3 4 3 2 1_ , 4 4 3 4 5 3 2 1. ; 1 1 2 0 -2 0 1 1_ , 1 0 1 3 4 3 2 1. |","a":"1/2/1 0./1.","d":65,"v":5,"s":"Liber Hymnarius, 1983, p. 232"},
+"15509":{"m":"-5 -7 -6 -4 -5/-4 -3 -4 -5_ , -5 -7 -6 -4 -5/-4 -3 -3 -3. ; -3 -4 -3 -2 -3/-4 -3 -4 -5_ , -5 -7 -6 -4 -5/-4 -3 -4 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 233"},
+"16747":{"m":"-4 -4 -3 -2 -4 -3 -4 -5_ , -3 -4 -4 -5 -6 -4 -3 -4. ; -4 -4 -3 -2 -4 -3 -4 -5_ , -3 -4 -4 -5 -6 -4 -5 -6. |","a":"","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 233"},
+"4620":{"m":"0 1 1 -2 0 1 1 0 , 3 2 1 2 0/1 2 1 ; 2 3 4 1 3 2 1 0 , 3 2 1 0 2 3/2 1 : 0 1 1 -2 0 1 1 0 , 3 2 1 2 0/1 2 1 |","a":"1/2/1 0/1","d":65,"v":4,"s":"Liber Hymnarius, 1983, p. 234"},
+"16749":{"m":"1 0 1 3 4 3 2 1_ , 4 4 3 4 5 3 2 1. ; 1 1 2 0 -2 0 1 1_ , 1 0 1 3 4 3 2 1. |","a":"","d":65,"v":4,"s":"Liber Hymnarius, 1983, p. 235"},
+"16748":{"m":"-5 -7 -6 -4 -5/-4 -3 -4 -5_ , -5 -7 -6 -4 -5/-4 -3 -3 -3. ; -3 -4 -3 -2 -3/-4 -3 -4 -5_ , -5 -7 -6 -4 -5/-4 -3 -4 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 236"},
+"15693":{"m":"-4 -4 -3 -2 -4 -3 -4 -5_ , -3 -4 -4 -5 -6 -4 -3 -4. ; -4 -4 -3 -2 -4 -3 -4 -5_ , -3 -4 -4 -5 -6 -4 -5 -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":4,"s":"Liber Hymnarius, 1983, p. 236"},
+"4621":{"m":"0 1 1 -2 0 1 1 0 , 3 2 1 2 0/1 2 1 ; 2 3 4 1 3 2 1 0 , 3 2 1 0 2 3/2 1 : 0 1 1 -2 0 1 1 0 , 3 2 1 2 0/1 2 1 |","a":"1/2/1 0/1","d":65,"v":4,"s":"Liber Hymnarius, 1983, p. 237"},
+"16750":{"m":"1 0 1 3 4 3 2 1_ , 4 4 3 4 5 3 2 1. ; 1 1 2 0 -2 0 1 1_ , 1 0 1 3 4 3 2 1. |","a":"","d":65,"v":6,"s":"Liber Hymnarius, 1983, p. 238"},
+"16058":{"m":"-5 -7 -6 -4 -5/-4 -3 -4 -5_ , -5 -7 -6 -4 -5/-4 -3 -3 -3. ; -3 -4 -3 -2 -3/-4 -3 -4 -5_ , -5 -7 -6 -4 -5/-4 -3 -4 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":4,"s":"Liber Hymnarius, 1983, p. 239"},
+"20352":{"m":"-4 -5 -4 -6 -5 -7 -6 -6. ; -4 -4/-3 -4/-5 -6/-7 -5 -4 -5 -6. ; -9 -7/-6 -6 -6/-7 -5 -4 -5 -6. | -4 -5 -4 -6 -5 -7 -6 -6. ; -4 -4/-3 -4/-5 -6/-7 -5 -4 -5 -6. ; -9 -7/-6 -6 -6/-7 -5 -4 -5 -6. | -2 0 0 -1/-3/-2 -2/-3/-4 -3 -2 -2./-6. ; -4 -5 -4 -6 -5 -7 -6 -6. ; -4 -3/-2 -2/-3/-4 -5/-6/-7 -5 -4 -5 -6. | -2 0 0 -1/-3/-2 -2/-3/-4 -3 -2 -2./-6. ; -4 -5 -4 -6 -5 -7 -6 -6. ; -4 -3/-2 -2/-3/-4 -5/-6/-7 -5 -4 -5 -6. | -2 -3/-4 -3 -2_/-6 -6/-7 -9 -7/-6 -6. ; -4/-5 -6 -7 -9 -7 -6 -4 -5/-7/-6. ; -2 -4 -3 -6 -7 -6 -4 -5/-7/-6. | -2 -3/-4 -3 -2_/-6 -6/-7 -9 -7/-6 -6. ; -4/-5 -6 -7 -9 -7 -6 -4 -5/-7/-6. ; -2 -4 -3 -6 -7 -6 -4 -5/-7/-6. | -4 -5 -4 -6 -5 -7 -6 -6. ; -4 -4/-3 -4/-5 -6/-7 -5 -4 -5 -6. ; -9 -7/-6 -6 -6/-7 -5 -4 -5 -6. |","a":"-7/-5/-4/-5/-6 -7./-6.","d":74,"v":0,"s":"Liber Hymnarius, 1983, p. 126"},
+"16848":{"m":"-4 -5 -4 -6 -5 -7 -6 -6. ; -4 -4/-3 -4/-5 -6/-7 -5 -4 -5 -6. ; -9 -7/-6 -6 -6/-7 -5 -4 -5 -6. | -4 -5 -4 -6 -5 -7 -6 -6. ; -4 -4/-3 -4/-5 -6/-7 -5 -4 -5 -6. ; -9 -7/-6 -6 -6/-7 -5 -4 -5 -6. | -2 0 0 -1/-3/-2 -2/-3/-4 -3 -2 -2./-6. ; -4 -5 -4 -6 -5 -7 -6 -6. ; -4 -3/-2 -2/-3/-4 -5/-6/-7 -5 -4 -5 -6. | -2 0 0 -1/-3/-2 -2/-3/-4 -3 -2 -2./-6. ; -4 -5 -4 -6 -5 -7 -6 -6. ; -4 -3/-2 -2/-3/-4 -5/-6/-7 -5 -4 -5 -6. | -2 -3/-4 -3 -2/-6 -6/-7 -9 -7/-6 -6. ; -4/-5 -6 -7 -9 -7 -6 -4 -5/-7/-6. ; -2 -4 -3 -6 -7 -6 -4 -5/-7/-6. | -2 -3/-4 -3 -2/-6 -6/-7 -9 -7/-6 -6. ; -4/-5 -6 -7 -9 -7 -6 -4 -5/-7/-6. ; -2 -4 -3 -6 -7 -6 -4 -5/-7/-6. | -4 -5 -4 -6 -5 -7 -6 -6. ; -4 -4/-3 -4/-5 -6/-7 -5 -4 -5 -6. ; -9 -7/-6 -6 -6/-7 -5 -4 -5 -6. |","a":"-7/-5/-4/-5/-6 -7./-6.","d":74,"v":0,"s":"Liber Hymnarius, 1983, p. 128"},
+"16849":{"m":"-4 -5 -4 -6 -5 -7 -6 -6. ; -4 -4/-3 -4/-5 -6/-7 -5 -4 -5 -6. ; -9 -7/-6 -6 -6/-7 -5 -4 -5 -6. | -4 -5 -4 -6 -5 -7 -6 -6. ; -4 -4/-3 -4/-5 -6/-7 -5 -4 -5 -6. ; -9 -7/-6 -6 -6/-7 -5 -4 -5 -6. | -2 0 0 -1/-3/-2 -2/-3/-4 -3 -2 -2./-6. ; -4 -5 -4 -6 -5 -7 -6 -6. ; -4 -3/-2 -2/-3/-4 -5/-6/-7 -5 -4 -5 -6. | -2 0 0 -1/-3/-2 -2/-3/-4 -3 -2 -2./-6. ; -4 -5 -4 -6 -5 -7 -6 -6. ; -4 -3/-2 -2/-3/-4 -5/-6/-7 -5 -4 -5 -6. | -2 -3/-4 -3 -2/-6 -6/-7 -9 -7/-6 -6. ; -4/-5 -6 -7 -9 -7 -6 -4 -5/-7/-6 ; -2 -4 -3 -6 -7 -6 -4 -5/-7/-6. | -6 -2 -2/-1b -2 -3 -4/-5 -3 -2. ; -4 -5 -3 -2. -6/-4/-5/-6/-7 -4 -5 -6. | -2 0 1 0/-1/-2 -2/-3/-4 -3 -2 -2./-6. ; -4 -5 -3 -2. -6/-4/-5/-6/-7 -4 -5 -6. |","a":"-7/-5/-4/-5/-6 -7./-6.","d":74,"v":0,"s":"Liber Hymnarius, 1983, p. 129"},
+"15602":{"m":"1 0 1 3 2 1 1 0_ , 1 0 1 3 2 1 0 0./3. ; 3 5 4 5 3 4 3/2 1_ , 0 1 3 3/4 3/2 1 0/1 1. |","a":"1/2/1 0./1.","d":62,"v":3,"s":"Liber Hymnarius, 1983, p. 185"},
+"15603":{"m":"1 0 1 3 2 1 1 0_ , 1 0 1 3 2 1 0 0./3. ; 3 5 4 5 3 4 3/2 1_ , 0 1 3 3/4 3/2 1 0/1 1. |","a":"1/2/1 0./1.","d":62,"v":3,"s":"Liber Hymnarius, 1983, p. 186"},
+"15604":{"m":"1 0 1 3 2 1 1 0_ , 1 0 1 3 2 1 0 0./3. ; 3 5 4 5 3 4 3/2 1_ , 0 1 3 3/4 3/2 1 0/1 1. |","a":"1/2/1 0./1.","d":62,"v":3,"s":"Liber Hymnarius, 1983, p. 187"},
+"16812":{"m":"1 0 1 3 2 1 1 0_ , 1 0 1 3 2 1 0 0./3. ; 3 5 4 5 3 4 3/2 1_ , 0 1 3 3/4 3/2 1 0/1 1. |","a":"","d":62,"v":4,"s":"Liber Hymnarius, 1983, p. 213"},
+"16817":{"m":"1 0 1 3 2 1 1 0_ , 1 0 1 3 2 1 0 0./3. ; 3 5 4 5 3 4 3/2 1_ , 0 1 3 3/4 3/2 1 0/1 1. |","a":"","d":62,"v":4,"s":"Liber Hymnarius, 1983, p. 214"},
+"16827":{"m":"1 0 1 3 2 1 1 0_ , 1 0 1 3 2 1 0 0./3. ; 3 5 4 5 3 4 3/2 1_ , 0 1 3 3/4 3/2 1 0/1 1. |","a":"","d":62,"v":4,"s":"Liber Hymnarius, 1983, p. 215"},
+"4557":{"m":"-2 -2 -2 -2 -2 -2 -3 -3_ , -2 -2 -2 -2 -3 -2 -2 -2. ; -2 -2 -2 -3 -4 -3 -4 -5_ , -4 -3 -3 -3 -4 -2 -3 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":3,"s":"Liber Hymnarius, 1983, p. 192"},
+"15609":{"m":"-2 -2 -2 -2 -2 -2 -3 -3_ , -2 -2 -2 -2 -3 -2 -2 -2. ; -2 -2 -2 -3 -4 -3 -4 -5_ , -4 -3 -3 -3 -4 -2 -3 -3. |","a":"-3/-2/-3 -4/-3","d":72,"v":3,"s":"Liber Hymnarius, 1983, p. 193"},
+"15610":{"m":"-2 -2 -2 -2 -2 -2 -3 -3_ , -2 -2 -2 -2 -3 -2 -2 -2. ; -2 -2 -2 -3 -4 -3 -4 -5_ , -4 -3 -3 -3 -4 -2 -3 -3. |","a":"-3/-2/-3 -4/-3","d":72,"v":3,"s":"Liber Hymnarius, 1983, p. 194"},
+"16814":{"m":"-2 -2 -2 -2 -2 -2 -3 -3_ , -2 -2 -2 -2 -3 -2 -2 -2. ; -2 -2 -2 -3 -4 -3 -4 -5_ , -4 -3 -3 -3 -4 -2 -3 -3. |","a":"","d":72,"v":4,"s":"Liber Hymnarius, 1983, p. 219"},
+"16820":{"m":"-2 -2 -2 -2 -2 -2 -3 -3_ , -2 -2 -2 -2 -3 -2 -2 -2. ; -2 -2 -2 -3 -4 -3 -4 -5_ , -4 -3 -3 -3 -4 -2 -3 -3. |","a":"","d":72,"v":4,"s":"Liber Hymnarius, 1983, p. 220"},
+"16830":{"m":"-2 -2 -2 -2 -2 -2 -3 -3_ , -2 -2 -2 -2 -3 -2 -2 -2. ; -2 -2 -2 -3 -4 -3 -4 -5_ , -4 -3 -3 -3 -4 -2 -3 -3. |","a":"","d":72,"v":4,"s":"Liber Hymnarius, 1983, p. 221"},
+"4677":{"m":"-3/-2 -4 -3 -3 -2 -4 -3 -3_ , -3 -2 -1 0 -1/-2 -3 -1 -1. ; -2/-1~/0 -1 -2 -3 -2 -4 -2 -2_ , -3 -4 -2 -2 -3 -4 -3 -3. |","a":"-3/-2/-3 -4./-3.","d":70,"v":4,"s":"Liber Hymnarius, 1983, p. 242"},
+"4680":{"m":"-2 0 0 0 0 1 0 -1_ , -2 -2 -2 -2 -2 -1 -2 -3. ; -1 -1 -2 -3 -4 -3 -2 -2_ , -2 0 0 -1 -2 -1 -2 -3. |","a":"","d":70,"v":1,"s":"Liber Hymnarius, 1983, p. 241"},
+"4681":{"m":"-3 -1 -2 0 0 0 -1 -2_ , -2 0 0 -1 -3 -2 -3 -4. ; -2 -2 -3 0 -1 -2 -3 -2_/-1_/-2_ , -2 -2 -3 -4 -3 -2 -3 -3. |","a":"","d":70,"v":1,"s":"Liber Hymnarius, 1983, p. 241"},
+"4682":{"m":"-2 -3/-2 -2 -1 -3/-2 0 -1 -2_ , -2 -1 0 1 -2 0 0 -1. ; -1 -1 -2 -3 -5 -3 -2 -2_ , -2 -3/-2 -2 -1 -3/-2 0 -1 -2. |","a":"-3/-2/-3 -4./-3.","d":70,"v":4,"s":"Liber Hymnarius, 1983, p. 241"},
+"4683":{"m":"-3 -3 -5 -3 -2 -1 0 -2_ , -3 -1 -2 0 -3 -2/-1 -1 -1. ; -2 0 1 -1/-2 0 -1 0 -2/-3/-4_ , -2 -2/-3 0 -1/0 -2 -3 -4/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":70,"v":4,"s":"Liber Hymnarius, 1983, p. 242"},
+"7515":{"m":"-3/-2 -4 -3 -3 -2 -4 -3 -3_ , -3 -2 -1 0 -1/-2 -3 -1 -1. ; -2/-1~/0 -1 -2 -3 -2 -4 -2 -2_ , -3 -4 -2 -2 -3 -4 -3 -3. |","a":"-3/-2/-3 -4./-3.","d":70,"v":5,"s":"Liber Hymnarius, 1983, p. 244"},
+"7519":{"m":"-2 0 0 0 0 1 0 -1_ , -2 -2 -2 -2 -2 -1 -2 -3. ; -1 -1 -2 -3 -4 -3 -2 -2_ , -2 0 0 -1 -2 -1 -2 -3. |","a":"-3/-2/-3 -4./-3.","d":70,"v":5,"s":"Liber Hymnarius, 1983, p. 243"},
+"7518":{"m":"-3 -1 -2 0 0 0 -1 -2_ , -2 0 0 -1 -3 -2 -3 -4. ; -2 -2 -3 0 -1 -2 -3 -2/-1/-2_ , -2 -2 -3 -4 -3 -2 -3 -3. |","a":"-3/-2/-3 -4./-3.","d":70,"v":5,"s":"Liber Hymnarius, 1983, p. 243"},
+"7517":{"m":"-2 -3/-2 -2 -1 -3/-2 0 -1 -2_ , -2 -1 0 1 -2 0 0 -1. ; -1 -1 -2 -3 -5 -3 -2 -2_ , -2 -3/-2 -2 -1 -3/-2 0 -1 -2. |","a":"-3/-2/-3 -4./-3.","d":70,"v":5,"s":"Liber Hymnarius, 1983, p. 243"},
+"16706":{"m":"-3 -3 -5 -3 -2 -1 0 -2_ , -3 -1 -2 0 -3 -2/-1 -1 -1. ; -2 0 1 -1/-2 0 -1 0 -2/-3/-4 , -2 -2/-3 0 -1/0 -2 -3 -4/-3 -3. |","a":"","d":70,"v":5,"s":"Liber Hymnarius, 1983, p. 244"},
+"16975":{"m":"-6_ -5 -4 -3/-2 -3. , -4/-5 -6 -5 -4 -5. -6. ; -4_ -5 -4 -3/-2 -3. , -3 -4 -2 -1 -2. -3. : -2_ -3 -4 -3. -4. , -4/-5 -6 -5 -4 -5. -6. , -4_ -5 -4 -3/-4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 340"},
+"14293":{"m":"-3 -3 -4/-6 -5 -4 -3/-2 -2 -3_ , -4 -3 -2 0/-1 -2/-3 -2/-1 -2/-3 -3. ; 0 1 -1 0 -2 0 -1 -3/-2/-3/-4_ , -4 -3 -2 0/-1 -2/-3 -2/-1 -2/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 341"},
+"18005":{"m":"-5 -5 -5/-6 -3 -3/-2 0 0 -1_/-2_ , -1 0 -1 -2 -3 -2/-1~/0/-1 -2/-3 -3. ; -3/-2 0 -1 -2 -3 -1 -3 -2_/-3_ , -2/-1 -3 -2 -3/-4 -6 -4/-3~/-2/-3 -4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 342"},
+"4250":{"m":"-5/-4/-5 -6/-7 -6 -6/-4/-6 -5 -5_ , -4 -6/-7 -5 -4/-3/-4 -6 -7/-5 -5. ; -3 -2 -1 -2 -3/-4/-5_ , -4 -6/-7 -5 -4/-3/-4 -6 -7/-5 -5. ; -5/-5/-6/-7 -6 -4/-6 -5 -5_ , -4 -6 -7 -6/-5~/-4 -4/-5 -6/-5 -5. ; -5/-5/-6 -6/-7 -7/-6 -6/-5 -6_ , -4 -3/-2 -3/-4 -3/-2/-3 -4/-5 -6/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":2,"s":"Antiphonale Monasticum, 1934"},
+"17971":{"m":"-6/-6/-7 -7/-4 -5/-6 -6/-2 -2 -3 -4 -5/-3/-2/-6. ; -4 -5/-6 -6/-5 -3 -3 -3 -4 -5/-6/-4/-4/-6. : -6 -6 -6 -6/-2 -2 -2 -3 -2/-3/-4/-3~/-2/-3/-4/-5/-6. ; -5 -3 -3 -3/-2/-3/-2/-3/-4/-5/-6 -4/-5 -6 -7/-6 -6/-5/-6/-7/-6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 343"},
+"16967":{"m":"-4 -5 -6 -7/-6/-5 -5 , -5 -4 -3 -4/-5 -6 -7/-6 -6 ; -4 -3/-2 -2 -3/-2 -6/-7 , -4 -3/-2 -3 -4/-5 -6 -5 -5 : -3 -2 0 0 0/-2 , -2 -2/-1 -3 -3/-4 -5 -4/-3 -3 ; -3 -2/-1 -2 -3/-2 -2 , -2 -2/-1 -3 -3/-5 -4 -5/-6 -6/-5 ; -7 -6 -4 -5/-4 -6 , -5 -4 -3/-2 -3 -4/-5 -6/-5 -5 |","a":"-5/-4/-5 -6/-5","d":72,"v":4,"s":"Solesmes, 2019"},
+"8254":{"m":"-2 -2/-2/-3 -5/-6 -3 -2 -2/-1 -2/-3 -2_ , -5 -5/-2 -3 -3/-4 -6 -5/-4/-3 -4/-5 -5. ; -5/-6 -7 -5 -3 -2 -2/-1 -2/-3 -2_ , -5 -5/-2 -3 -3/-4 -6 -5/-4/-3 -4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 347"},
+"4307":{"m":"-2 -3 -2/-1 0/-1 -2. , -1 0 -2 -1 -2. -3. ; -5/-4 -5 -6 -6/-2 -2. , -2 -3 -2 -1 -1/0 -3. : -1_ 1 0 -1/-2 -3. , -6 -5 -4 -3 -3/-2 -2_ , -3_ -5 -4 -3. -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":1,"s":"Liber Hymnarius, 1983, p. 348"},
+"4329":{"m":"-5/-4/-5 -6/-7 -6/-4/-6 -5 -5 , -4 -6/-7 -5 -4/-3/-4 -6 -7/-5 -5 ; -3 -2 -1 -2 -3/-4/-5 , -4 -6/-7 -5 -4/-3/-4 -6 -7/-5 -5 ; -5/-5/-6/-7 -6 -4/-6 -5 -5 , -4 -6 -7 -6/-5~/-4 -4/-5 -6/-5 -5 ; -5/-5/-6 -6/-7 -7/-6 -6/-5 -6 , -4 -3/-2 -3/-4 -3/-2/-3 -4/-5 -6/-5 -5 |","a":"-5/-4/-5 -6/-5","d":74,"v":3,"s":"Liber Hymnarius, 1983, p. 468"},
+"17500":{"m":"-4 -5 -6 -7/-6/-5 -5_ , -5 -4 -3 -4/-5 -6 -7/-6 -6. ; -4 -3/-2 -2 -3/-2 -6_/-7_ , -4 -3/-2 -3 -4/-5 -6 -5 -5. : -3 -2 0 0 0_/-2_ , -2 -2/-1 -3 -3/-4 -5 -4/-3 -3. ; -3 -2/-1 -2 -3/-2 -2_ , -2 -2/-1 -3 -3/-5 -4 -5/-6 -6./-5. ; -7 -6 -4 -5/-4 -6. , -5 -4 -3/-2 -3 -4/-5 -6/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":3,"s":"Liber Hymnarius, 1983, p. 351"},
+"7483":{"m":"-6/-6/-7 -7/-4 -5/-6 -6/-2 -2 -3 -4 -5/-3/-2/-6 ; -4 -5/-6 -6/-5 -3 -3 -3 -4 -5/-6/-4/-4/-6 : -6 -6 -6 -6/-2 -2 -2 -3 -2/-3/-4/-3~/-2/-3/-4/-5/-6 ; -5 -3 -3 -3/-2/-3/-2/-3/-4/-5/-6 -4/-5 -6 -7/-6 -6/-5/-6/-7/-6 |","a":"-6/-5/-6 -7/-6","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 352"},
+"20562":{"m":"-6 -4/-5 -4 -3 -2 -6_/-7_ -4 -5 -4 -6 -7 -7./-6. ; -6/-2 -3 -4/-5 -4 -3 -3_/-2 -2/-3 -2 -1 0 -1/-2 -2. : -2/1 0/-1 -2/-3 -2 -3 -4_/-5_ -6/-3 -4 -6 -5 -6/-7 -7. ; -5 -3/-2 -6/-7 -6 -5 -4 -5/-6 -6. |","a":"-6/-5/-6 -7./-6.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 355"},
+"20558":{"m":"-2. -3 -2/-1 0/-1 -2. , -1 0 -2 -1 -2. -3. ; -5/-4 -5 -6 -6/-2 -2. , -2 -3 -2 -1 -1/0 -3. ; -1 1 0 -1/-2 -3. , -6 -5 -4 -3 -3/-2 -2. , -3 -5 -4 -3. -3. |","a":"-3/-2/-3 -4/-3","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 357"},
+"17643":{"m":"-2. -3 -2 -3/-4 -6/-7 -3 -3 -4 -3 -2. -2. ; -2. 0 1 0/-1/-2 -2. , -1 -3 -4 -3 -2. -2. : -2. -3 -2 -3/-4 -6/-7 -3 -3 -4 -3/-2 -2/-3/-4 -4. , -4/-3~/-2/-3 -5 -4/-5 -6. -6. |","a":"-6/-5/-6 -7./-6.","d":72,"v":5,"s":"Solesmes, 2019"},
+"8264":{"m":"-3 -3 -4 -5 -6 -4/-2/-3 -4/-3 -3. , -2/-1~/0/-1 -2 -3 -2 -1/-3 -2 -3 -4. ; -4 -3 -4 -3 -2 0 -3 -2/-1/-2_ , -2 -2 -3 -5 -4 -2/-3 -4/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 360"},
+"17688":{"m":"-3 -3 -4 -5 -6 -4/-2/-3 -4/-3 -3 , -2/-1~/0/-1 -2 -3 -2 -1 -3 -2 -3 -4 ; -4 -3 -4 -3 -2 0 -3 -2/-1/-2 , -2 -2 -3 -5 -4 -2/-3 -4/-3 -3 |","a":"-3/-2/-3 -4/-3","d":72,"v":7,"s":"Solesmes, 2019"},
+"17707":{"m":"-2 -2/-2/-3 -5/-6 -3 -2 -2/-1 -2/-3 -2 , -5 -5/-2 -3 -3/-4 -6 -5/-4/-3 -4/-5 -5 ; -5/-6 -7 -5 -3 -2 -2/-1 -2/-3 -2 , -5 -5/-2 -3 -3/-4 -6 -5/-4/-3 -4/-5 -5 |","a":"-5/-4 -6/-5","d":74,"v":6,"s":"Solesmes, 2019"},
+"8878":{"m":"-6 -2/-1 -3 -2/-1 1 0/-1/-2/-3/-2. , -2 -2 -6/-5 -3 -4/-5 -6. ; -4 -5 -3 -2 -2 -6/-5~/-4/-5/-6/-7_ , -5 -3 -5 -4 -5 -6. |","a":"-6/-5/-6 -7./-6.","d":72,"v":7,"s":"Liber Hymnarius, 1983, p. 258"},
+"17817":{"m":"-5 -5 -5/-6 -3 -3/-2 0 0 -1_/-2_ , -1 0 -1 -2 -3 -2/-1~/0/-1 -2/-3 -3. ; -3/-2 0 -1 -2 -3 -1 -3 -2_/-3_ , -2/-1 -3 -2 -3/-4 -6 -4/-3~/-2/-3 -4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 365"},
+"17997":{"m":"-3/-2/-3 -4 -3 -3/-2 -3_/-4_ , -2 -2 -2/-1~/0/-2 -1/-2 -3. -3. ; 0_ -1 1 0/-1 -1_/0 , -2 -3 -2 -1 -2. -3. : -3/-2 -1 -2 -3/-2/-3 -5_/-4 , -3 -2 -3 -4 -5/-4 -6. , -3/-2/-3 -4 -3 -3/-2 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 366"},
+"18025":{"m":"-6_ -5 -4 -3/-2 -3. , -4/-5 -6 -5 -4 -5. -6. ; -4_ -5 -4 -3/-2 -3. , -3 -4 -2 -1 -2. -3. : -2_ -3 -4 -3. -4. , -4/-5 -6 -5 -4 -5. -6. , -4 -5 -4 -3/-4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 368"},
+"7288":{"m":"-3 -3 -4/-6 -5 -4 -3/-2 -2 -3 , -4 -3 -2 0/-1 -2/-3 -2/-1 -2/-3 -3 ; 0 1 -1 0 -2 0 -1 -3/-2/-3/-4 , -4 -3 -2 0/-1 -2/-3 -2/-1 -2/-3 -3 |","a":"-3/-2/-3 -4/-3","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 369"},
+"15727":{"m":"-2 -3 -2/-1 0/-1 -2. , -1 0 -2 -1 -2. -3. ; -5/-4 -5 -6 -6/-2 -2. , -2 -3 -2 -1 -1/0 -3. : -1_ 1 0 -1/-2 -3. , -6 -5 -4 -3 -3/-2 -2_ , -3_ -5 -4 -3. -3. |","a":"","d":72,"v":1,"s":"Liber Hymnarius, 1983, p. 370"},
+"16105":{"m":"-3 -3 -4 -5 -6 -4/-2/-3 -4/-3 -3. , -2/-1~/0/-1 -2 -3 -2 -1/-3 -2 -3 -4. ; -4 -3 -4 -3 -2 0 -3 -2/-1/-2_ , -2 -2 -3 -5 -4 -2/-3 -4/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 371"},
+"18004":{"m":"-5 -5 -5/-6 -3 -3/-2 0 0 -1_/-2_ , -1 0 -1 -2 -3 -2/-1~/0/-1 -2/-3 -3. ; -3/-2 0 -1 -2 -3 -1 -3 -2_/-3_ , -2/-1 -3 -2 -3/-4 -6 -4/-3~/-2/-3 -4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 372"},
+"10222":{"m":"-5 -5 -5/-6 -3 -3/-2 0 0 -1_/-2_ , -1 0 -1 -2 -3 -2/-1~/0/-1 -2/-3 -3. ; -3/-2 0 -1 -2 -3 -1 -3 -2_/-3_ , -2/-1 -3 -2 -3/-4 -6 -4/-3~/-2/-3 -4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 373"},
+"18023":{"m":"-3 -3 -4 -5 -6 -4/-2/-3 -4/-3 -3. , -2/-1~/0/-1 -2 -3 -2 -1/-3 -2 -3 -4. ; -4 -3 -4 -3 -2 0 -3 -2/-1/-2_ , -2 -2 -3 -5 -4 -2/-3 -4/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 376"},
+"15524":{"m":"-2 -2/-2/-3 -5/-6 -3 -2/0 0/-1 -2/-1 -1 ; 1 1/0 -1 0/-1 -2 -1/-2 -3/-2 -2 : 1 1 -1 1 1/2/1 0 -1 -2/-1/-2/-3 ; -1 0/1 -1 0/-1 -2 -1/-2 -3/-2 -2 |","a":"-2/-1/-2 -3./-2.","d":70,"v":6,"s":"Liber Hymnarius, 1983, p. 376"},
+"17962":{"m":"-5 -6 -5/-4/-3 -3/-2 -3. , -2 -3 -4/-5 -6/-5 -5. -5. ; -5_ -6 -5 -5/-6 -7. , -5 -4 -3/-4 -6/-5 -5. -5. : -3/-2~/-1/0 -2/-3 -2/-1 -2/-3 -3_/-2 -2 -3/-4 -3 -3/-4 -5 -5_/-2 , -2/-3 -4/-5 -6/-5 -5. -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 377"},
+"17931":{"m":"-3/-2/-3 -4 -3 -3/-2 -3_/-4_ , -2 -2 -2/-1~/0/-2 -1/-2 -3. -3. ; 0_ -1 1 0/-1 -1_/0 , -2 -3 -2 -1 -2. -3. : -3/-2 -1 -2 -3/-2/-3 -5_/-4 , -3 -2 -3 -4 -5/-4 -6. , -3/-2/-3 -4 -3 -3/-2 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 380"},
+"15660":{"m":"0_ 1 3 1/2 1. , 1 1 0 1 2. 2. ; 2/3~/4 2 1 2/0 1. , 3 4 5 4 3/1 1. : 4/5/4 2 3 4/4 1. , 5 4 5 3 4/5 5. , 4/3 1 0 2/2 1. |","a":"1/2/1 0./1.","d":62,"v":5,"s":"Liber Hymnarius, 1983, p. 382"},
+"15662":{"m":"-5 -6 -5/-4~/-3 -3/-2 -3. , -2 -3 -4/-5 -6/-5 -5. -5. ; -5_ -6 -5 -5/-6 -7. , -5 -4 -3/-4 -6/-5 -5. -5. : -3/-2~/-1/0 -2/-3 -2/-1 -2/-3 -3_/-2 -2 -3/-4 -3 -3/-4 -5 -5_/-2 , -2/-3 -4/-5 -6/-5 -5. -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 384"},
+"15663":{"m":"-5 -6 -5/-4~/-3 -3/-2 -3. , -2 -3 -4/-5 -6/-5 -5. -5. ; -5_ -6 -5 -5/-6 -7. , -5 -4 -3/-4 -6/-5 -5. -5. : -3/-2~/-1/0 -2/-3 -2/-1 -2/-3 -3_/-2 -2 -3/-4 -3 -3/-4 -5 -5_/-2 , -2/-3 -4/-5 -6/-5 -5. -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":4,"s":"Liber Hymnarius, 1983, p. 386"},
+"19988":{"m":"-6/-2/-1 -3 -2/-1 0/-2 -2. , 1 0 -1/-2 -3 0 -1/-2/-3 -2. ; -2 -2/-1~/0/-1/-2 -3 -4/-3/-4 -5_/-6_ , -3 -2/-1 0 -1/-2 -3 -2 -2. : 1 0/-1 0/1 0/-1/-2/-1 -2. , -1 0 -2 -1 -3 -2 -2. ; -2 -2/-1~/0/-1/-2 -3 -4/-3/-4 -5_/-6_ , -5 -4 -6 -5 -7 -6 -6. |","a":"-6/-5/-6 -7./-6.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 388"},
+"4564":{"m":"-4 -5 -6 -7/-6/-5 -5 , -5 -4 -3 -4/-5 -6 -7/-6 -6 ; -4 -3/-2 -2 -3/-2 -6/-7 , -4 -3/-2 -3 -4/-5 -6 -5 -5 : -3 -2 0 0 0/-2 , -2 -2/-1 -3 -3/-4 -5 -4/-3 -3 ; -3 -2/-1 -2 -3/-2 -2 , -2 -2/-1 -3 -3/-5 -4 -5/-6 -6/-5 ; -7 -6 -4 -5/-4 -6 , -5 -4 -3/-2 -3 -4/-5 -6/-5 -5 |","a":"-5/-4/-5 -6/-5","d":72,"v":3,"s":"Liber Hymnarius, 1983, p. 390"},
+"4565":{"m":"-4 -4 -4 -4/-5 -6/-7 -6/-5 -5 -5 , -3 -3/-2 -2/-3 -2/-1/-2 -3/-4 -3 -3/-4 -5 ; -4 -5 -4/-3 -3/-4 -6/-7 -6/-5 -6/-7 -7 , -3 -3 -4 -3 -3/-2/-3 -4/-5 -6/-5 -5 |","a":"-5/-4/-5 -6/-5","d":74,"v":7,"s":"Liber Hymnarius, 1983, p. 391"},
+"10407":{"m":"-4 -5 -6 -7/-6/-5 -5_ , -5 -4 -3 -4/-5 -6 -7/-6 -6. ; -4 -3/-2 -2 -3/-2 -6_/-7_ , -4 -3/-2 -3 -4/-5 -6 -5 -5. : -3 -2 0 0 0_/-2_ , -2 -2/-1 -3 -3/-4 -5 -4/-3 -3. ; -3 -2/-1 -2 -3/-2 -2_ ; -2 -2/-1 -3 -3/-5 -4 -5/-6 -6./-5. ; -7 -6 -4 -5/-4 -6. , -5 -4 -3/-2 -3 -4/-5 -6/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":3,"s":"Liber Hymnarius, 1983, p. 392"},
+"18008":{"m":"-4 -4 -4 -4/-5 -6/-7 -6/-5 -5 -5_ , -3 -3/-2 -2/-3 -2/-1/-2 -3/-4 -3 -3/-4 -5. ; -4 -5 -4/-3 -3/-4 -6/-7 -6/-5 -6/-7 -7_ , -3 -3 -4 -3 -3/-2/-3 -4/-5 -6/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 394"},
+"9826":{"m":"-6/-5~/-4/-6 -6/-7 -7/-6 -6. -6. , -4 -5 -6 -5 -5. -6. ; -6/-2/-1 -2 -2 -2/-3 -3_/-2 -4 -3/-2 -3 -4/-3 -3/-4/-5 -6. : -6/-3 -4/-5 -6/-7 -6/-6 -7. , -4/-5 -4/-3 -4/-5 -6/-7 -6/-5 -5_/-6 , -6/-5~/-4/-6 -6/-7 -7/-6 -6. -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":5,"s":"Antiphonale Monasticum, 1934"},
+"17990":{"m":"-3/-2/-3 -5 -4 -5/-6 -6/-5 -7 -5 -3 -2 -2. -3. ; -3/-2/-3 -5 -4 -5/-6 -6/-5 -7 -5 -3 -2 -2. -3. : 0/-1 -2 0 -1/-2 -3/-4 -2 0 -1 -2 -3 -2/-1/-2_ , -3_ -5 -4 -3. -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 395"},
+"8747":{"m":"-3 -2 -3 -2 -1 0 -2 -1 , -1 -1 0 -2 -3 -2 0 -1/0~/1/0/-1. ; -2 -1 0 1 -1 0 0 -1 , -2 -1 0 -1 -2 -1 -2 -3. |","a":"-3/-2/-3 -4./-3.","d":70,"v":6,"s":"Liber Hymnarius, 1983, p. 398"},
+"9154":{"m":"-2. 1 0 1. 3. , 2 1 2 3 2. 1. ; 1/1 1 2 3. 0. , 3 4 5 6b 4. 5. : 5. 4 3 2. 4. , 1 1 2 0 -1. -2. , 3. 1 2 0. 1. |","a":"1/2/1 0./1.","d":63,"v":5,"s":"Liber Hymnarius, 1983, p. 399"},
+"10481":{"m":"-4 -4 -4 -4/-5 -6/-7 -6/-5 -5 -5_ , -3 -3/-2 -2/-3 -2/-1/-2 -3/-4 -3 -3/-4 -5. ; -4 -5 -4/-3 -3/-4 -6/-7 -6/-5 -6/-7 -7_ , -3 -3 -4 -3 -3/-2/-3 -4/-5 -6/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 400"},
+"18003":{"m":"-5/-6 -3 -2/0 0/-1 -2/-3 -2 -2/-1 -1. , -1 -1/0~/1 0 0/-1 -2/-3 -2/-1~/0/-1 -2/-3 -3. ; -3 -3/-2/-1/-2/-3 -2 -3/-4 -5/-4/-3 -4 -5 -6. , -2/-1~/0 -2 -3 -4/-3/-2 -3 -4/-5 -6/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 401"},
+"17965":{"m":"-5 -6 -5 -3/-2 -3/-4/-5_ , -6 -5/-4/-3 -4/-5 -6/-5 -5. -5. ; -5 -3/-2 -2 -3/-2 -2_ , 0 -2/-3 -2 -3/-4/-5 -6/-5 -5. : -5 -5 -5/-6 -4 -5_/-6_ , -6 -5/-6 -5/-4/-5 -4/-6 -4/-3/-2 -2_ , -3 -4/-5 -6/-5 -5. -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":4,"s":"Liber Hymnarius, 1983, p. 402"},
+"18019":{"m":"-3 -2/-1 0 -1/-2 -3 -2 -4 -3_ , -1 1 0 -1 1 0/-1 -2 -3. ; -3 -2 -4 -3 -5 -4/-5 -6 -7_ , -3 -2/-1 0 -1/-2 -3 -2 -4 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 405"},
+"18006":{"m":"-2. 1 0 1. 3. , 2 1 2 3 2. 1. ; 1/1 1 2 3. 0. , 3 4 5 6b 4. 5. : 5. 4 3 2. 4. , 1 1 2 0 -1. -2. , 3. 1 2 0. 1. |","a":"1/2/1 0./1.","d":63,"v":5,"s":"Liber Hymnarius, 1983, p. 404"},
+"17991":{"m":"-3 -6 -3 -3 -3/-2/-3 -3/-5 -4/-3 -3. , -2/-1~/0/-1 -2 -3 -2 -3/-4 -5 -4 -3. ; -3 -1 0 1 1/2/1 0 -1 -2/-1/-3. , -3 -6 -3 -3 -3/-2/-3 -3/-5 -4/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":70,"v":6,"s":"Liber Hymnarius, 1983, p. 406"},
+"10535":{"m":"-2 -2/-2/-3 -5/-6 -3 -2 -2/-1 -2/-3 -2_ , -5 -5/-2 -3 -3/-4 -6 -5/-4/-3 -4/-5 -5. ; -5/-6 -7 -5 -3 -2 -2/-1 -2/-3 -2_ , -5 -5/-2 -3 -3/-4 -6 -5/-4/-3 -4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 408"},
+"10536":{"m":"-2 -2 -2 -2 -6 -4 -5 -6_ , -2 -2 -1 -3 -2 0 -1 -2. ; -2 -1 0 1 0 -2 0 -1/-2/-3_ , -2 -2 -1 -3 -5 -3 -2 -2. |","a":"-2/-1/-2 -3./-2.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 409"},
+"10537":{"m":"-2 -2/-2/-3 -5/-6 -3 -2 -2/-1 -2/-3 -2_ , -5 -5/-2 -3 -3/-4 -6 -5/-4/-3 -4/-5 -5. ; -5/-6 -7 -5 -3 -2 -2/-1 -2/-3 -2_ , -5 -5/-2 -3 -3/-4 -6 -5/-4/-3 -4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 409"},
+"17960":{"m":"-3 -6 -3 -3 -3/-2/-3 -3/-5 -4/-3 -3. , -2/-1~/0/-1 -2 -3 -2 -3/-4 -5 -4 -3. ; -3 -1 0 1 1/2/1 0 -1 -2/-1/-3. , -3 -6 -3 -3 -3/-2/-3 -3/-5 -4/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":70,"v":5,"s":"Liber Hymnarius, 1983, p. 410"},
+"10557":{"m":"-3/-2/-3 -4 -3 -3/-2 -3_/-4_ , -2 -2 -2/-1~/0/-2 -1/-2 -3. -3. ; 0_ -1 1 0/-1 -1_/0 , -2 -3 -2 -1 -2. -3. : -3/-2 -1 -2 -3/-2/-3 -5_/-4 , -3 -2 -3 -4 -5/-4 -6. , -3/-2/-3 -4 -3 -3/-2 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 412"},
+"10556":{"m":"-6 -5 -4 -3 -3/-4/-5 -6 -6/-5 -5_ , -5 -5 -5/-6 -3 -3/-2 -2 -3/-2 -2. ; -2/-1 0 -1/-2/-3 -2 -3 -2 -3/-4/-5 -5_ , -5 -3 -3/-2 -3 -3 -4/-5 -6/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 411"},
+"10573":{"m":"-6/-5~/-4/-6 -6/-7 -7/-6 -6. -6. , -4 -5 -6 -5 -5. -6. ; -6/-2/-1 -2 -2 -2/-3 -3_/-2 -4 -3/-2 -3 -4/-3 -3/-4/-5 -6. : -6/-3 -4/-5 -6/-7 -6/-6 -7. , -4/-5 -4/-3 -4/-5 -6/-7 -6/-5 -5_/-6_ , -6/-5~/-4/-6 -6/-7 -7/-6 -6. -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":4,"s":"Liber Hymnarius, 1983, p. 414"},
+"10574":{"m":"-3 -3 -4 -5 -6 -4/-2/-3 -4/-3 -3. , -2/-1~/0/-1 -2 -3 -2 -1/-3 -2 -3 -4. ; -4 -3 -4 -3 -2 0 -3 -2/-1/-2_ , -2 -2 -3 -5 -4 -2/-3 -4/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 416"},
+"10575":{"m":"-6/-5~/-4/-6 -6/-7 -7/-6 -6. -6. , -4 -5 -6 -5 -5. -6. ; -6/-2/-1 -2 -2 -2/-3 -3_/-2 -4 -3/-2 -3 -4/-3 -3/-4/-5 -6. : -6/-3 -4/-5 -6/-7 -6/-6 -7. , -4/-5 -4/-3 -4/-5 -6/-7 -6/-5 -5_/-6_ , -6/-5~/-4/-6 -6/-7 -7/-6 -6. -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 416"},
+"4614":{"m":"-2 -2/-2/-3 -5/-6 -3 -2/0 0/-1 -2/-1 -1_ , 1 1/0 -1 0/-1 -2 -1/-2 -3/-2 -2. ; 1 1 -1 1 1/2/1 0 -1 -2/-1/-2/-3_ , -1 0/1 -1 0/-1 -2 -1/-2 -3/-2 -2. |","a":"-2/-1/-2 -3/-2","d":70,"v":6,"s":"Liber Hymnarius, 1983, p. 418"},
+"4619":{"m":"-3 -3 -4 -5 -6 -4/-2/-3 -4/-3 -3 , -2/-1~/0/-1 -2 -3 -2 -1/-3 -2 -3 -4 ; -4 -3 -4 -3 -2 0 -3 -2/-1/-2 , -2 -2 -3 -5 -4 -2/-3 -4/-3 -3 |","a":"-3/-2/-3 -4/-3","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 420"},
+"19273":{"m":"1 0 1/3 3/2 1/2 1. , 1 0 1/3 3/2 1. ; 4 3 2 3 2 1. , 2/1 1/0 0/1 1. 1. : 4 4 5 4 3 4_/5 , 4 3 4/5 4/3/2 2. ; 2/4 3 3/2 1/4 3 3/2/1 , 0 1 2/3/2 1. 1. |","a":"1/2/1 0./1.","d":62,"v":4,"s":"Liber Hymnarius, 1983, p. 420"},
+"4613":{"m":"-2 -2/-2/-3 -5/-6 -3 -2/0 0/-1 -2/-1 -1_ , 1 1/0 -1 0/-1 -2 -1/-2 -3/-2 -2. ; 1 1 -1 1 1/2/1 0 -1 -2/-1/-2/-3_ , -1 0/1 -1 0/-1 -2 -1/-2 -3/-2 -2. |","a":"-2/-1/-2 -3./-2.","d":70,"v":6,"s":"Liber Hymnarius, 1983, p. 422"},
+"9089":{"m":"-4 -4 -4 -4/-5 -6/-7 -6/-5 -5 -5_ , -3 -3/-2 -2/-3 -2/-1/-2 -3/-4 -3 -3/-4 -5. ; -4 -5 -4/-3 -3/-4 -6/-7 -6/-5 -6/-7 -7_ , -3 -3 -4 -3 -3/-2/-3 -4/-5 -6/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. x"},
+"8822":{"m":"-2_ -3 -2 -3/-4 -6/-7 -3 -3 -4 -3 -2. -2. ; -2_ 0 1 0/-1/-2 -2. , -1 -3 -4 -3 -2. -2. : -2_ -3 -2 -3/-4 -6/-7 -3 -3 -4 -3/-2 -2/-3/-4 -4. , -4/-3~/-2/-3 -5 -4/-5 -6. -6. |","a":"-6/-5/-6 -7./-6.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 424"},
+"4623":{"m":"-2 -2/-2/-3 -5/-6 -3 -2 -2/-1 -2/-3 -2 , -5 -5/-2 -3 -3/-4 -6 -5/-4/-3 -4/-5 -5 ; -5/-6 -7 -5 -3 -2 -2/-1 -2/-3 -2 , -5 -5/-2 -3 -3/-4 -6 -5/-4/-3 -4/-5 -5 |","a":"-5/-4/-5 -6/-5","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 426"},
+"20223":{"m":"-4 -4/-4/-5 -6 -5 -3 -3/-2 -4 -5_ , -3 -2 -3 -2/-1~/0/-1 -3 -3 -4 -2. ; -2 -2 -3 -2/-1~/0/-1 -3/-4 -2 -2 -6/-5~/-4/-5. , -5 -7 -5 -3/-4/-2 -3/-4 -3 -4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 427"},
+"10612":{"m":"-2 -2/-2/-3 -5/-6 -3 -2/0 0/-1 -2/-1 -1_ , 1 1/0 -1 0/-1 -2 -1/-2 -3/-2 -2. ; 1 1 -1 1 1/2/1 0 -1 -2/-1/-2/-3_ , -1 0/1 -1 0/-1 -2 -1/-2 -3/-2 -2. |","a":"-2/-1/-2 -3./-2.","d":70,"v":5,"s":"Liber Hymnarius, 1983, p. 429"},
+"10611":{"m":"-2 -2/-2/-3 -5/-6 -3 -2/0 0/-1 -2/-1 -1_ , 1 1/0 -1 0/-1 -2 -1/-2 -3/-2 -2. ; 1 1 -1 1 1/2/1 0 -1 -2/-1/-2/-3_ , -1 0/1 -1 0/-1 -2 -1/-2 -3/-2 -2. |","a":"-2/-1/-2 -3./-2.","d":70,"v":5,"s":"Liber Hymnarius, 1983, p. 428"},
+"15702":{"m":"-2_ -3 -2 -3/-4 -6/-7 -3 -3 -4 -3 -2. -2. ; -2_ 0 1 0/-1/-2 -2. , -1 -3 -4 -3 -2. -2. : -2_ -3 -2 -3/-4 -6/-7 -3 -3 -4 -3/-2 -2/-3/-4 -4. , -4/-3~/-2/-3 -5 -4/-5 -6. -6. |","a":"-6/-5/-6 -7./-6.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 430"},
+"10642":{"m":"-6 -4/-5 -4/-3 -3/-2 -3/-4/-5_ , -4 -6/-7 -3 -2/0 0/-1 -2/-3/-2 -2. ; -2/-1 -2 -3 -2 -3/-4/-5_ , -6 -4/-5 -4/-3 -4/-5 -6 -7/-6 -6. : -2 -3 -2/-1 -2 -3. , -2 -3 -4/-5 -6/-5 -6 -6/-7 -7. ; -7/-6 -6/-7 -4 -3/-2 -2/-3/-4/-4 , -6 -7 -6 -4/-3 -4/-5/-6/-6 -7/-6 -6. |","a":"-6/-5/-6 -7./-6.","d":72,"v":3,"s":"Liber Hymnarius, 1983, p. 431"},
+"4626":{"m":"-2 -2/-2/-3 -5/-6 -3 -2 -2/-1 -2/-3 -2 , -5 -5/-2 -3 -3/-4 -6 -5/-4/-3 -4/-5 -5 ; -5/-6 -7 -5 -3 -2 -2/-1 -2/-3 -2 , -5 -5/-2 -3 -3/-4 -6 -5/-4/-3 -4/-5 -5 |","a":"-5/-4/-5 -6/-5","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 432"},
+"18018":{"m":"1 0 1 1/2 4 3 2 1. ; 3 2 1 1/0 1 2 1 0. ; 2 3 2 1 0 1 1. |","a":"1/2/1 0./1.","d":63,"v":9,"s":"Liber Hymnarius, 1983, p. 434"},
+"17970":{"m":"1 1 3 3/2 1 2 1 0. ; 2 2 3 2/1 3 4 5 5. ; 3 3 2 1 0 1 1. |","a":"1/2/1 0./1.","d":62,"v":7,"s":"Liber Hymnarius, 1983, p. 436"},
+"20897":{"m":"3 3/4 5 5/4 5 4 3 2. ; 3 4 3 3/2 3 2 1 0. ; 2 4 2 3 2 1 1. | 3 3/4 5 5/4 5 4 3 2. ; 3 4 3 3/2 3 2 1 0. ; 2 4 2 3 2 1 1. | 1 3 2 2/3 4 3 2 1. ; 0 3 4 4/3 2 3 4 5. ; 3 2 1 0 2 1 1. | 1 3 2 2/3 4 3 2 1. ; 0 3 4 4/3 2 3 4 5. ; 3 2 1 0 2 1 1. | 3 1 1 1/0 1 2 3 2. ; 3 5 5 5/4 5 3 2 1. ; 0 1 2 4 3 2 1. | 3 1 1 1/0 1 2 3 2. ; 3 5 5 5/4 5 3 2 1. ; 0 1 2 4 3 2 1. |","a":"1/2/1 0./1.","d":62,"v":0,"s":"Liber Hymnarius, 1983, p. 438"},
+"9132":{"m":"-4 -4 -4 -4/-5 -6/-7 -6/-5 -5 -5_ , -3 -3/-2 -2/-3 -2/-1/-2 -3/-4 -3 -3/-4 -5. ; -4 -5 -4/-3 -3/-4 -6/-7 -6/-5 -6/-7 -7_ , -3 -3 -4 -3 -3/-2/-3 -4/-5 -6/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 440"},
+"7373":{"m":"-5/-6 -3 -2/0 0 -1/0 1 0 -1_/-2_ , -3 -2/0 0 -1 0/-1 -2 -3/-1 -1. ; -1 -3 -2/-1 -1 -2/0 -3 -3/-4 -5_ , -4 -3 -4 -3 -3/-2/-3 -4/-5 -6/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 442"},
+"20936":{"m":"0 0/1 1 1/0 3 2 1 0. , 3 4 5 4/3 4 4/5 5./4. ; 3 4 5 4 3/2 3/4/3 1. 1. , 1/4 3 3/2 1/2 2 1 0. : 0 1 3 1 2 3 4 3. , 5 4 3/2 3/4/3 1 0/1 1. |","a":"1/2/1 0./1.","d":62,"v":4,"s":"Liber Hymnarius, 1983, p. 443"},
+"17930":{"m":"-2_ -3 -2 -3/-4 -5. , -5 -3 -5 -4 -5. -6. ; -6 -6 -6/-2 -2 -2_/-3_/0_ -1 -2 -3 -2 -3/-4 -5. : -4_ -5 -3 -3/-2/-3/-5/-4 -6. , -5 -3 -5 -4 -5/-6 -7_ , -4_ -5 -3 -4/-5 -6. |","a":"-6/-5/-6 -7./-6.","d":72,"v":4,"s":"Liber Hymnarius, 1983, p. 444"},
+"17972":{"m":"-3 -5 -4 -6 -3 -3. , -3/-2 -3 -4/-5/-6/-3 -3 -4/-3 -3. ; -3 -2/-3 -2/-1~/0/-1 -2 -3/-2 -2. , -2 -3 -4/-5 -4/-3 -3 -3. : -3 -3/0/-1 0/1 1 0/1 1. , 1/2/1 0/-1 -2 -3 -4/-3 -3. ; -3 -3 -4/-5 -6 -3 -3 -4/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":70,"v":5,"s":"Liber Hymnarius, 1983, p. 446"},
+"4630":{"m":"-5/-6 -3 -2/0 0 -1/0 1 0 -1/-2 , -3 -2/0 0 -1 0/-1 -2 -3/-1 -1 ; -1 -3 -2/-1 -1 -2/0 -3 -3/-4 -5 , -4 -3 -4 -3 -3/-2/-3 -4/-5 -6/-5 -5 |","a":"-5/-4/-5 -6/-5","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 448"},
+"20258":{"m":"-4 -2/0 0 1 -1 0 1 2_/0 , 3 1 2 0 1/0/-1b -2 -3 -4. ; -6 -4 -3 -4 -1b/-2 -3 -2 0_ , -2 0/-1b -2/-3 -4 -5/-7 -6 -4 -4. |","a":"-4/-3/-4 -5./-4.","d":70,"v":6,"s":"Liber Hymnarius, 1983, p. 450"},
+"20261":{"m":"-6 -5 -4 -3 -2 -3_/-2 , 0 0 1 0 -1 -2. ; 0 -1 -3 -2 -3/-2 -5_ , -2 -2 -1 -3 -4 -3./-2. : -3/-4 -3 -2 0 -1 -2. , 0 -1 -3 -2 -3/-2 -5. ; -2/-1 -3 -4/-5/-6 -4/-2 -3 -4/-5 -6 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":4,"s":"Liber Hymnarius, 1983, p. 451"},
+"17989":{"m":"-3 -6 -3 -3 -3/-2/-3 -3/-5 -4/-3 -3. , -2/-1~/0/-1 -2 -3 -2 -3/-4 -5 -4 -3. ; -3 -1 0 1 1/2/1 0 -1 -2/-1/-3. , -3 -6 -3 -3 -3/-2/-3 -3/-5 -4/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":70,"v":6,"s":"Liber Hymnarius, 1983, p. 453"},
+"20282":{"m":"-2 -2/-2/-3 -5/-6 -3 -2/0 0/-1 -2/-1 -1_ , 1 1/0 -1 0/-1 -2 -1/-2 -3/-2 -2. ; 1 1 -1 1 1/2/1 0 -1 -2/-1/-2/-3_ , -1 0/1 -1 0/-1 -2 -1/-2 -3/-2 -2. |","a":"-2/-1/-2 -3./-2.","d":70,"v":6,"s":"Liber Hymnarius, 1983, p. 454"},
+"19560":{"m":"-3 -2/-1 0 -1/-2 -3 -2 -4 -3_ , -1 1 0 -1 1 0/-1 -2 -3. ; -3 -2 -4 -3 -5 -4/-5 -6 -7_ , -3 -2/-1 0 -1/-2 -3 -2 -4 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":4,"s":"Liber Hymnarius, 1983, p. 455"},
+"19561":{"m":"-3 -2/-1 0 -1/-2 -3 -2 -4 -3_ , -1 1 0 -1 1 0/-1 -2 -3. ; -3 -2 -4 -3 -5 -4/-5 -6 -7_ , -3 -2/-1 0 -1/-2 -3 -2 -4 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":3,"s":"Liber Hymnarius, 1983, p. 457"},
+"16324":{"m":"1/1 0 1/2~/3 3/2 1/2 1 1 0 1 3. 3. ; 4/3 4 5 4/3 3/4 4 3 1 2 1/1 0. : 1/2~/3/4/3/2 1 0 3. 3. , 4 5 4 3 4/3 1_/0_ , 3_ 2 3 1/0 1. |","a":"1/2/1 0./1.","d":62,"v":5,"s":"Liber Hymnarius, 1983, p. 457"},
+"17961":{"m":"-4 -4 -4 -4/-5 -6/-7 -6/-5 -5 -5_ , -3 -3/-2 -2/-3 -2/-1/-2 -3/-4 -3 -3/-4 -5. ; -4 -5 -4/-3 -3/-4 -6/-7 -6/-5 -6/-7 -7_ , -3 -3 -4 -3 -3/-2/-3 -4/-5 -6/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 459"},
+"16180":{"m":"-3/-2/-3/-3 -4 -2/0 0/-1 -3 -2/-3 -4/-3 -3 , -3/1/2 1 0 0/-1 -2 0/-1 -2/-3 -3/-2/-3 ; -6 -6/-4/-5 -4/-3 -3/-2 -3/-4 -3 -3/-2 -2 , 0 0/1/0 -2 -1/-2 -3 -2/-3 -4/-3 -3 |","a":"-3/-2/-3 -4/-3","d":70,"v":6,"s":"Liber Hymnarius, 1983, p. 460"},
+"16186":{"m":"-6/-5~/-4/-6 -6/-7 -7/-6 -6. -6. , -4 -5 -6 -5 -5. -6. ; -6/-2/-1 -2 -2 -2/-3 -3/-2 -4 -3/-2 -3 -4/-3 -3/-4/-5 -6 : -6/-3 -4/-5 -6/-7 -6/-6 -7. , -4/-5 -4/-3 -4/-5 -6/-7 -6/-5 -5/-6 , -6/-5~/-4/-6 -6/-7 -7/-6 -6. -6. |","a":"-6/-5/-6 -7/-6","d":74,"v":4,"s":"Liber Hymnarius, 1983, p. 462"},
+"16213":{"m":"-3/-2/-3/-3 -4 -2/0 0/-1 -3 -2/-3 -4/-3 -3 , -3/1/2 1 0 0/-1 -2 0/-1 -2/-3 -3/-2/-3. ; -6 -6/-4/-5 -4/-3 -3/-2 -3/-4 -3 -3/-2 -2 , 0 0/1/0 -2 -1/-2 -3 -2/-3 -4/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":70,"v":6,"s":"Liber Hymnarius, 1983, p. 463"},
+"20330":{"m":"-6/-5~/-4/-6 -6/-7 -7/-6 -6. -6. , -4 -5 -6 -5 -5. -6. ; -6/-2/-1 -2 -2 -2/-3 -3/-2_ -4 -3/-2 -3 -4/-3 -3/-4/-5 -6. : -6/-3 -4/-5 -6/-7 -6/-6 -7. , -4/-5 -4/-3 -4/-5 -6/-7 -6/-5 -5_/-6_ , -6/-5~/-4/-6 -6/-7 -7/-6 -6. -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 466"},
+"20999":{"m":"-3 -2/0 0 0/-1 -2/-3 -2/-1~/0/-1 -2/-3 -3. ; -3 -2/0 0 0/-1 -2/-3 -2 0/-1 0/1/0/-1. : -1 1/2 1 0/-1 0/1 0/-1 -2 -2/-1/-2/-3. ; -5 -4/-3/-4 -5/-6 -2/-3 -2/-1~/0/-1 -2/-1 -2/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":70,"v":5,"s":"Liber Hymnarius, 1983, p. 466"},
+"18016":{"m":"-3/-2/-3/-3 -4 -2/0 0 -1 -2 0/1/0 -2/-3 -4/-3 -3. , 1 0 1/2 2 2 0 2/4/3 2/1 0/1 1. ; 1 0 1/2 0 0 -2 0 -1 -2/-3 -3. , -3/-2/-3/-3 -4 -2/0 0 -1 -2 0/1/0 -2/-3 -4/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":67,"v":3,"s":"Liber Hymnarius, 1983, p. 470"},
+"17999":{"m":"-2 -2/-2/-3 -5/-6 -3 -2/0 0/-1 -2/-1 -1_ , 1 1/0 -1 0/-1 -2 -1/-2 -3/-2 -2. ; 1 1 -1 1 1/2/1 0 -1 -2/-1/-2/-3_ , -1 0/1 -1 0/-1 -2 -1/-2 -3/-2 -2. |","a":"-2/-1/-2 -3./-2.","d":70,"v":6,"s":"Liber Hymnarius, 1983, p. 471"},
+"7412":{"m":"-4 -4 -4 -4/-5 -6/-7 -6/-5 -5 -5_ , -3 -3/-2 -2/-3 -2/-1/-2 -3/-4 -3 -3/-4 -5 ; -4 -5 -4/-3 -3/-4 -6/-7 -6/-5 -6/-7 -7_ , -3 -3 -4 -3 -3/-2/-3 -4/-5 -6/-5 -5 |","a":"-5/-4/-5 -6/-5","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 472"},
+"17973":{"m":"-5/-6 -3 -2/0 0/0/-1 -2/-3 -2 -3/-4 -5. , -4/-5 -6 -6/-2 -2 -3/-4 -3 -4/-5 -5. ; -6/-2/-1 -2 -2/-3 -2/0/0/-1 -2/-3 -2 -3/-4 -3_/-2 , -2/-3 -2 -3/-4 -3/-3 -6 -5/-4/-3 -4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 473"},
+"16123":{"m":"-2 -2/-2/-3 -5/-6 -3 -2/0 0/-1 -2/-1 -1 , 1 1/0 -1 0/-1 -2 -1/-2 -3/-2 -2 ; 1 1 -1 1 1/2/1 0 -1 -2/-1/-2/-3 , -1 0/1 -1 0/-1 -2 -1/-2 -3/-2 -2 |","a":"-2/-1/-2 -3/-2","d":70,"v":6,"s":"Liber Hymnarius, 1983, p. 475"},
+"8243":{"m":"-3 -3 -4 -5 -6 -4/-2/-3 -4/-3 -3. , -2/-1~/0/-1 -2 -3 -2 -1/-3 -2 -3 -4. ; -4 -3 -4 -3 -2 0 -3 -2/-1/-2_ , -2 -2 -3 -5 -4 -2/-3 -4/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 476"},
+"16157":{"m":"-2 -2/-2/-3 -5/-6 -3 -2/0 0/-1 -2/-1 -1 , 1 1/0 -1 0/-1 -2 -1/-2 -3/-2 -2 ; 1 1 -1 1 1/2/1 0 -1 -2/-1/-2/-3 , -1 0/1 -1 0/-1 -2 -1/-2 -3/-2 -2 |","a":"-2/-1/-2 -3/-2","d":70,"v":6,"s":"Liber Hymnarius, 1983, p. 477"},
+"b4":{"m":"1 2 3 4/3 2 1 1/2 2 , 2 2/1 4 4 5 5 4/5 5 ; 5/6 7/6/5 4 5 4 5/4 3 2 , 2 2 4 4/5 4 3/2 1/2 2 |","a":"2/3/2 1./2.","d":60,"v":5,"c":1,"e":"With Honor Let Us Celebrate","n":"570","q":"Mode IV, melody 68","r":""},
+"b5":{"m":"4/5/4 3 4 4/5 4_/3_ , 5 5 5/6~/7/5 6/5 4_ 4_ ; 7_ 6 8 7/6 6_/7_ , 5 4 5 6 5_ 4_ : 4/5 6 5 4/5/4 2_/3_ , 4 5 4 3 2/3 1 , 4/5/4 3 4 4/5 4 |","a":"4/5/4 3./4.","d":58,"v":5,"c":1,"e":"Christ, Life and Goodness, Entered His Creation","n":"572","q":"Mode VIII, melody 121","r":""},
+"b6":{"m":"2/1 2/3 4 4/5 4 , 5 4 3/2 1/2 2_ 2_ ; 2_ 1 2 2/1 0 , 2 3 4/3 1/2 2_ 2_ : 4/5~/6/7 5/4 5/6 5/4 4_/5_ , 5/4 3 4 4/3 2/5 5 , 5/4 3/2 1/2 2_ 2_ |","a":"2/3/2 1./2.","d":60,"v":5,"c":1,"e":"Chaste, Holy Guardian","n":"574","q":"Mode IV, melody 75","r":""},
+"b7":{"m":"3 3 3 3/2 1/0 1/2 2 2 , 4 4/5 5/4 5/6/5 4/3 4 4/3 2 ; 3 2/3 4 4/3 1/0 1/2 1/0 0 , 4 4 3 4/4/5 4 3/2 1/2 2 |","a":"2/3/2 1./2.","d":60,"v":6,"c":1,"e":"Let Blessed Hosts of Seraphim","n":"576","q":"Mode IV, melody 83","r":""},
+"b8":{"m":"2/4/2 2 4 4/5 5/4 3/2 1/2 2 , 3 1 2 3/4 3/2 1 0/1 1 ; 3/2 1 0 2/1/3 3 1 0/2 2 , 2/3 4/3/4 5 5/4 3/2 1 1/2 2 |","a":"2/3/2 1./2.","d":63,"v":6,"c":1,"e":"Let Us with Hymns and Songs Acclaim","n":"578","q":"Mode IV, melody 78","r":""},
+"b9":{"m":"3 3 4 5/4 5 4 4/3 3 , 5 7 8 7/6 7 5 4 5_/4_ ; 3 3 4 1 0 3/4 4/3 3 , 3 3 4 5/4 5 4 4/3 3 |","a":"3/4/3 2./3.","d":58,"v":6,"c":1,"e":"The Troubled Tyrant Hears with Dread","n":"580","q":"Mode VI, melody 89","r":""},
+"8240":{"m":"-5 -5/-6 -4 -6/-7 -6 -4 -4/-6 -5. , -6 -4 -2 -3 -4/-5 -6 -5. ; -5 -3 -2 -3 -2/0 -3 -2/-3/-4 -5. , -6 -4 -2 -3 -4/-5 -6 -5. : -5 -5/-6 -4 -6/-7 -6 -4 -4/-6 -5. , -6 -4 -2 -3 -4/-5 -6 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 247"},
+"17954":{"m":"-3/-2/-3 -4 -3 -3/-2 -3_/-4_ , -2 -2 -2/-1~/0/-2 -1/-2 -3. -3. ; 0_ -1 1 0/-1 -1_/0 , -2 -3 -2 -1 -2. -3. : -3/-2 -1 -2 -3/-2/-3 -5_/-4 , -3 -2 -3 -4 -5/-4 -6. , -3/-2/-3 -4 -3 -3/-2 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 249"},
+"20293":{"m":"-5 -5/-6 -4 -6/-7 -6 -4 -4/-6 -5. , -6 -4 -2 -3 -4/-5 -6 -5. ; -5 -3 -2 -3 -2/0 -3 -2/-3/-4 -5. ; -6 -4 -2 -3 -4/-5 -6 -5. : -5 -5/-6 -4 -6/-7 -6 -4 -4/-6 -5. , -6 -4 -2 -3 -4/-5 -6 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 251"},
+"b10":{"m":"-2 -2/-2/-3 -5/-6 -3/-2 0 0/-1 -2/-1 -1 , 1 1/0 -1 0/-1 -2 -1/-2 -3/-2 -2 ; 1 1 -1 1/1/2 1 0 -1 -2/-1/-2/-3 , -1 0/1 -1 0/-1 -2 -1/-2 -3/-2 -2 |","a":"-2/-1/-2 -3./-2.","d":68,"v":6,"c":1,"e":"O Mary, Who with Love Receive","n":"588","q":"Mode II, melody 30","r":""},
+"18747":{"m":"-3 -3 -4 -5 -6 -4/-2/-3 -4/-3 -3 , -2/-1~/0/-1 -2 -3 -2 -1/-3 -2 -3 -4 ; -4 -3 -4 -3 -2 0 -3 -2/-1/-2 , -2 -2 -3 -5 -4 -2/-3 -4/-3 -3 |","a":"-3/-2/-3 -4/-3","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 255"},
+"b11":{"m":"-2 -2/-2/-3 -5/-6 -3/-2 0 0/-1 -2/-1 -1 , 1 1/0 -1 0/-1 -2 -1/-2 -3/-2 -2 ; 1 1 -1 1/1/2 1 0 -1 -2/-1/-2/-3 , -1 0/1 -1 0/-1 -2 -1/-2 -3/-2 -2 |","a":"-2/-1/-2 -3./-2.","d":68,"v":4,"c":1,"e":"O Glorious Lady Raised on High","n":"592","q":"Mode II, melody 30","r":""},
+"b12":{"m":"3/3/2 1/0 1/3 1 2_ 2_ , 4_/5_/6~/7/6 5/4 5/6 5 4_ 4_ ; 5/6 5 4 5 3/2 1_/2_ , 2/1 0/1 3/4 3 2/1/2 2 |","a":"2/3/2 1./2.","d":60,"v":7,"c":1,"e":"Hail, O Star of Ocean","n":"594","q":"Mode IV, melody 85","r":"Melody for Feasts."},
+"b13":{"m":"1/5 6b 5 4 5 4 , 4 5 4 3 4 5 ; 3 2 3/4 3 2 1 , 2 3 1/0 1 1_ 1_ |","a":"1/2/1 0./1.","d":60,"v":7,"c":1,"e":"Hail, O Star of Ocean","n":"594","q":"Mode I, melody 16","r":"Melody for Memorials."},
+"b14":{"m":"4 4 3 2 1 3/5/4 3/4 4 , 4 5/6~/7/6 5/4 5/6 4 5 4 3 ; 3 4 3 4 5 7 4 5/6/5 , 5 5 4 2 3 5/4 3/4 4 |","a":"4/5/4 3./4.","d":58,"v":5,"c":1,"e":"O Mary, Virgin Mother Blest","n":"596","q":"Mode VIII, melody 109","r":"Hymns 588 and 590 may also be used."},
+"9831":{"m":"-2 -2/-2/-3 -5/-6 -3 -2/0 0/-1 -2/-1 -1_ , 1 1/0 -1 0/-1 -2 -1/-2 -3/-2 -2. ; 1 1 -1 1 1/2/1 0 -1 -2/-1/-2/-3_ , -1 0/1 -1 0/-1 -2 -1/-2 -3/-2 -2. |","a":"-2/-1/-2 -3./-2.","d":70,"v":5,"s":"Liber Hymnarius, 1983, p. 264"},
+"10482":{"m":"-5 -5 -5/-6 -3 -3/-2 0 0 -1_/-2_ , -1 0 -1 -2 -3 -2/-1~/0/-1 -2/-3 -3. ; -3/-2 0 -1 -2 -3 -1 -3 -2_/-3_ , -2/-1 -3 -2 -3/-4 -6 -4/-3~/-2/-3 -4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 267"},
+"16685":{"m":"-6/-6/-7 -7/-4 -5/-6 -6/-2 -2 -3 -4 -5/-3/-2/-6. ; -4 -5/-6 -6/-5 -3 -3 -3 -4 -5/-6/-4/-4/-6. : -6 -6 -6 -6/-2 -2 -2 -3 -2/-3/-4/-3~/-2/-3/-4/-5/-6. ; -5 -3 -3 -3/-2/-3/-2/-3/-4/-5/-6 -4/-5 -6 -7/-6 -6/-5/-6/-7/-6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 270"},
+"17774":{"m":"-5/-4~/-3 -4/-5 -6/-5 -5 -6/-7 -6 -4/-6 -5/-4/-5. ; -5/-6/-7 -3 -2 -1 0 -2/-3 0 -1/-2/-3. : -1/-2 -3 -2/-3 -4/-5/-6 -5/-4/-3 -4 -5 -6. ; -2 -3 -2 -1/-2/-3 -2 -3/-4/-6/-5/-4/-3 -4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":5,"s":"Antiphonale Monasticum, 1934"},
+"11203":{"m":"-5/-4~/-3 -4/-5 -6/-5 -5 -6/-7 -6 -4/-6 -5/-4/-5. ; -5/-6/-7 -3 -2 -1 0 -2/-3 0 -1/-2/-3. : -1/-2 -3 -2/-3 -4/-5/-6 -5/-4~/-3 -4 -5 -6. ; -2 -3 -2 -1/-2/-3 -2 -3/-4/-6/-5~/-4/-3 -4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":6,"s":"Antiphonale Monasticum, 1934"},
+"4547":{"m":"-5/-3/-5 -5 -3 -3/-2 -2/-3 -4/-5 -6/-5 -5 , -4 -6 -5 -4/-3 -4/-5 -6 -7/-6 -6 ; -4/-5 -6 -7 -5/-6 -4/-4 -6 -7/-5 -5 , -5/-4 -3 -4/-3/-2 -2/-3 -4/-5 -6 -6/-5 -5 |","a":"-5/-4/-5 -6/-5","d":74,"v":4,"s":"Liber Hymnarius, 1983, p. 274"},
+"17919":{"m":"-3 -3 -2/-1 -1 -2/-3 -2/-1~/0/-1 -2/-3 -3. ; -3 -1 0 1 1/2/1 -1 0/1 1. : -1 1 1/2 2 1 0/-1 -2/-3 -2/-1~/0/-1. ; -3 -2/0 0 0/-1 -2/-3 -2/-1~/0/-1 -2/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":69,"v":7,"s":"Liber Hymnarius, 1983, p. 275"},
+"20600":{"m":"-3/-2 -2 -1/-2 -3 -2 0_ , 0 -2 -3 -2 -3/-4 -5. ; -3/-2 -2 -1/-2 -3 -2 0_ , 0 -2 -3 0 1/0 0. : 0 1/2 2 1 0 1. , 1/0 -2 0 -1 -2/-3 -3. ; -3/-2 -2 -1/-2 -3 -2 0/-1 1/0 -2. |","a":"-2/-1/-2 -3./-2.","d":69,"v":5,"s":"Liber Hymnarius, 1983, p. 277"},
+"17328":{"m":"-6/-5/-6 -7 -6 -4/-5 -4/-3/-4/-5 -6 -7/-6 -6_ , -7 -5 -6 -5 -4/-5 -6 -7/-5 -5. ; -6 -6/-2 -2 -3 -4/-5/-6 -4 -3/-4 -5_ , -7 -5 -6 -5 -4/-5 -6 -7/-6 -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":6,"s":"Liber Hymnarius, 1983, p. 281"},
+"20298":{"m":"-4 -4 -3/-2 -2 -3/-2 -3 -3/-4 -4_ , -2 0 1 0 -1/0 -2 -3 -2./-3. ; -4 -4 -3 -6 -7 -4/-3 -3/-4 -4. , -4 -4 -3/-2 -2 -3/-2 -3 -3/-4 -4. |","a":"-4/-3/-4 -5./-4.","d":72,"v":4,"s":"Liber Hymnarius, 1983, p. 283"},
+"20192":{"m":"-7 -4/-5 -4/-3 -3 -3/-2 -2/-3 -4 -3_ , -4 -2/-3 -2/0 0/1 0/-1 -3 -3/-2 -2/-3/-4. ; -4/-3/-2 -2 -3/-4 -3 -4/-5 -6 -6/-5 -5/-6/-7. , -3 -3 -2/0 0/-1 -2/-3 -5 -4 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":7,"s":"Liber Hymnarius, 1983, p. 286"},
+"17920":{"m":"-6/-5/-6 -7 -6 -4/-5 -4/-3/-4/-5 -6 -7/-6 -6_ , -7 -5 -6 -4 -4/-5 -6 -7/-5 -5. ; -6 -6/-2 -2 -3 -4/-5/-6 -4 -3/-4 -5_ , -7 -5 -6 -5 -4/-5 -6 -7/-6 -6. |","a":"-6/-5/-6 -7./-6.","d":74,"v":5,"s":"Liber Hymnarius, 1983, p. 282"},
+"8827":{"m":"-4 -4 -3/-2 -2 -3/-2 -3 -3/-4 -4_ , -2 0 1 0 -1/0 -2 -3 -2./-3. ; -4 -4 -3 -6 -7 -4/-3 -3/-4 -4. , -4 -4 -3/-2 -2 -3/-2 -3 -3/-4 -4. |","a":"-4/-3/-4 -5./-4.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 284"},
+"18024":{"m":"-2_ -3 -2 -3/-4 -5. , -5 -3 -5 -4 -5. -6. ; -6 -6 -6/-2 -2 -2_/-3_/0_ -1 -2 -3 -2 -3/-4 -5. : -4_ -5 -3 -3/-2/-3/-5/-4 -6. , -5 -3 -5 -4 -5/-6 -7_ , -4_ -5 -3 -4/-5 -6. |","a":"-6/-5/-6 -7./-6.","d":72,"v":4,"s":"Liber Hymnarius, 1983, p. 288"},
+"8701":{"m":"-5/-6 -3 -2/-1 -1_ -1_ , 0 -2 -3/-4 -6/-5 -5. -5. ; -1/0/-2 -3 -2/-1 -1_ -1_ , 0 -2 -3/-2 -5/-4 -3. -3. : -3 -2 -1/-2 -1_ -1_ , 1 0/-1 -3 -4 -3/-2 -2. , -2/-3 -4/-5 -6/-5 -5. -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 292"},
+"17985":{"m":"-3/-2/-3 -5 -4 -3. -3. , -2 -4 -2 0 -1/-2 -3. ; 0_ -2 0 -1/-2 -3. , -2 -3 -5 -4 -3. -3. : -3/-4 -5 -3 -4/-5 -6/-7 -7 -6 -5 -4 -3/-2 -2_/-3_ , -2/-1~/0/-1 -2/-3 -2/-1/-2 -3. -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":4,"s":"Liber Hymnarius, 1983, p. 296"},
+"17949":{"m":"-4 -4/-4/-5 -6 -5 -3 -3/-2 -4 -5 , -3 -2 -3 -2/-1~/0/-1 -3 -3 -4 -2 ; -2 -2 -3 -2/-1~/0/-1 -3/-4 -2 -2 -6/-5~/-4/-5 , -5 -7 -5 -3/-4/-2 -3/-4 -3 -4/-5 -5 |","a":"-5/-4/-5 -6/-5","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 299"},
+"8818":{"m":"-5/-6 -3 -2/-1 -1_ -1_ , 0 -2 -3/-4 -6/-5 -5. -5. ; -1/0/-2 -3 -2/-1 -1_ -1_ , 0 -2 -3/-2 -5/-6 -3. -3. : -3 -2 -1/-2 -1_ -1_ , 1 0/-1 -3 -4 -3/-2 -2. , -2/-3 -4/-5 -6/-5 -5. -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 290"},
+"8817":{"m":"-3/-2/-3 -5 -4 -3. -3. , -2 -4 -2 0 -1/-2 -3. ; 0_ -2 0 -1/-2 -3. , -2 -3 -5 -4 -3. -3. : -3/-4 -5 -3 -4/-5 -6/-7 -7 -6 -5 -4 -3/-2 -2_/-3_ , -2/-1~/0/-1 -2/-3 -2/-1/-2 -3. -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":4,"s":"Liber Hymnarius, 1983, p. 293"},
+"17946":{"m":"-4 -4/-4/-5 -6 -5 -3 -3/-2 -4 -5_ , -3 -2 -3 -2/-1~/0/-1 -3 -3 -4. -2 ; -2 -2 -3 -2/-1~/0/-1 -3/-4 -2 -2 -6/-5~/-4/-5. , -5 -7 -5 -3/-4/-2 -3/-4 -3 -4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":8,"s":"Liber Hymnarius, 1983, p. 297"},
+"8821":{"m":"-4 -4/-4/-5 -6 -5 -3 -3/-2 -4 -5_ , -3 -2 -3 -2/-1~/0/-1 -3 -3 -4 -2. ; -2 -2 -3 -2/-1~/0/-1 -3/-4 -2 -2 -6/-5~/-4/-5. , -5 -7 -5 -3/-4/-2 -3/-4 -3 -4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 303"},
+"17964":{"m":"-3/-2/-3 -5 -4 -3. -3. , -2 -4 -2 0 -1/-2 -3. ; 0_ -2 0 -1/-2 -3. , -2 -3 -5 -4 -3. -3. : -3/-4 -5 -3 -4/-5 -6/-7 -7 -6 -5 -4 -3/-2 -2_/-3_ , -2/-1~/0/-1 -2/-3 -2/-1/-2 -3. -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 302"},
+"17974":{"m":"-3 -2/-1 0 -1/-2 -3 -2 -4 -3_ , -1 1 0 -1 1 0/-1 -2 -3. ; -3 -2 -4 -3 -5 -4/-5 -6 -7_ , -3 -2/-1 0 -1/-2 -3 -2 -4 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 307"},
+"15289":{"m":"-3 -2/-1 0 -1/-2 -3 -2 -4 -3_ , -1 1 0 -1 1 0/-1 -2 -3. ; -3 -2 -4 -3 -5 -4/-5 -6 -7_ , -3 -2/-1 0 -1/-2 -3 -2 -4 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 310"},
+"15287":{"m":"-3 -2/-1 0 -1/-2 -3 -2 -4 -3_ , -1 1 0 -1 1 0/-1 -2 -3. ; -3 -2 -4 -3 -5 -4/-5 -6 -7_ , -3 -2/-1 0 -1/-2 -3 -2 -4 -3. |","a":"-3/-2/-3 -3./-2.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 306"},
+"15288":{"m":"-3 -3 -4/-6 -5 -4 -3/-2 -2 -3_ , -4 -3 -2 0/-1 -2/-3 -2/-1 -2/-3 -3. ; 0 1 -1 0 -2 0 -1 -3/-2/-3/-4_ , -4 -3 -2 0/-1 -2/-3 -2/-1 -2/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 308"},
+"4603":{"m":"1/1 0 1/2~/3 3/2 1/2 1 1 0 1 3 3 ; 4/3 4 5 4/3 3/4 4 3 1 2 1/1 0 : 1/2~/3/4/3/2 1 0 3 3 , 4 5 4 3 4/3 1/0 , 3 2 3 1/0 1 |","a":"1/2/1 0/1","d":62,"v":5,"s":"Liber Hymnarius, 1983, p. 316"},
+"8829":{"m":"-3 -3 -4 -5 -4 -3 -4/-3 -3_ , -2 0/1 0 0 -3 -2 -3 -4. ; -4 -3 -4 -3 -2 0 -1 -3/-1/-2/-3_ , -3 -3/-2 -4 -5 -4 -3 -2 -3. |","a":"-3/-2/-3 -4./-3.","d":70,"v":6,"s":"Liber Hymnarius, 1983, p. 313"},
+"8830":{"m":"-4 -4/-4/-5 -6 -5 -3 -3/-2 -4 -5_ , -3 -2 -3 -2/-1~/0/-1 -3 -3 -4 -2. ; -2 -2 -3 -2/-1~/0/-1 -3/-4 -2 -2 -6/-5~/-4/-5. ; -5 -7 -5 -3/-4/-2 -3/-4 -3 -4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":5,"s":"Antiphonale Monasticum, 1934"},
+"8828":{"m":"-3 -3 -4 -5 -4 -3 -4/-3 -3_ , -2 0/1 0 0 -3 -2 -3 -4. ; -4 -3 -4 -3 -2 0 -1 -3/-1/-2/-3_ , -3 -3/-2 -4 -5 -4 -3 -2 -3. |","a":"-3/-2/-3 -4./-3.","d":70,"v":8,"s":"Antiphonale Monasticum, 1934"},
+"17984":{"m":"1 3 3/2 4 3/1 2 4 3_ , 3 1 2 3 2/3 1 2 1. ; 1 3 3/2 4 5/4 2 4 3_ , 3 1 2 3 2/3 1 2 1. |","a":"1/2/1 0./1.","d":62,"v":5,"s":"Liber Hymnarius, 1983, p. 319"},
+"17959":{"m":"-2. 1 0 1. 3. , 2 1 2 3 2. 1. ; 1/1 1 2 3. 0. , 3 4 5 6b 4. 5. : 5. 4 3 2. 4. , 1 1 2 0 -1. -2. , 3. 1 2 0. 1. |","a":"1/2/1 0./1.","d":63,"v":4,"s":"Liber Hymnarius, 1983, p. 321"},
+"17955":{"m":"-2. 1 0 1. 3. , 2 1 2 3 2. 1. ; 1/1 1 2 3. 0. , 3 4 5 6b 4. 5. : 5. 4 3 2. 4. , 1 1 2 0 -1. -2. , 3. 1 2 0. 1. |","a":"1/2/1 0./1.","d":63,"v":4,"s":"Liber Hymnarius, 1983, p. 323"},
+"20036":{"m":"1 3 3/2 4 3/1 2 4 3_ , 3 1 2 3 2/3 1 2 1. ; 1 3 3/2 4 5/4 2 4 3_ , 3 1 2 3 2/3 1 2 1. |","a":"1/2/1 0./1.","d":62,"v":5,"s":"Liber Hymnarius, 1983, p. 318"},
+"16057":{"m":"-2. 1 0 1. 3. , 2 1 2 3 2. 1. ; 1/1 1 2 3. 0. , 3 4 5 6b 4. 5. : 5. 4 3 2. 4. , 1 1 2 0 -1. -2. , 3. 1 2 0. 1. |","a":"1/2/1 0./1.","d":63,"v":4,"s":"Liber Hymnarius, 1983, p. 320"},
+"19205":{"m":"1 3 3/2 4 3/1 2 4 3_ , 3 1 2 3 2/3 1 2 1. ; 1 3 3/2 4 5/4 2 4 3_ , 3 1 2 3 2/3 1 2 1. |","a":"1/2/1 0./1.","d":62,"v":5,"s":"Liber Hymnarius, 1983, p. 322"},
+"8826":{"m":"-5/-5/-6 -7 -5/-3 -3/-3/-4 -6/-7 -6 -6 -5. , -5 -3/-2 -2/0 -2 -3/-4 -3 -4/-5 -5. ; -4 -5 -4/-3 -3/-4/-4/-5 -6/-7 -6/-5~/-4 -6 -6. , -6/-7 -4 -3/-2 -2 -3/-4 -3 -4/-5 -5. |","a":"-5/-4/-5 -6./-5.","d":72,"v":6,"s":"Liber Hymnarius, 1983, p. 326"},
+"10561":{"m":"-3/-2/-3 -5 -4 -5/-6 -6/-5 -7 -5 -3 -2 -2. -3. ; -3/-2/-3 -5 -4 -5/-6 -6/-5 -7 -5 -3 -2 -2. -3. : 0/-1 -2 0 -1/-2 -3/-4 -2 0 -1 -2 -3 -2/-1/-2_ , -3_ -5 -4 -3. -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 325"},
+"18009":{"m":"0 1 2/3 2 1/0 1 2 1_ , 1 2 3 4/3 2 1/2~/3 3/2 2. ; 2 4 4/5 5/4 3/2 1/2~/3 3/2 2_ , 0 1 2/3 2 1/0 1/2 2/1 1. |","a":"1/2/1 0./1.","d":62,"v":6,"s":"Liber Hymnarius, 1983, p. 328"},
+"21084":{"m":"0 1 2/3 2 1/0 1 2 1_ , 1 2 3 4/3 2 1/2~/3 3/2 2. ; 2 4 4/5 5/4 3/2 1/2~/3 3/2 2_ , 0 1 2/3 2 1/0 1/2 2/1 1. |","a":"1/2/1 0./1.","d":62,"v":10,"s":"Liber Hymnarius, 1983, p. 330"},
+"18007":{"m":"-3 -3 -4 -5 -4 -2/-3 -4/-3 -3. , -3/-2 -1 0 -2 -1 -3 -4/-3 -3. ; 0 -2 -1 -3 -2/-3 -4 -3/-2 -2. , -2/-3 -5 -4 -2 -1/-2 -3 -4/-3 -3. |","a":"-3/-2/-3 -4./-3.","d":72,"v":5,"s":"Liber Hymnarius, 1983, p. 333"},
+"4636":{"m":"0 1 2/3 2 1/0 1 2 1_ , 1 2 3 4/3 2 1/2~/3 3/2 2. ; 2 4 4/5 5/4 3/2 1/2~/3 3/2 2_ , 0 1 2/3 2 1/0 1/2 2/1 1. |","a":"1/2/1 0./1.","d":62,"v":6,"s":"Liber Hymnarius, 1983, p. 334"}
+};
+const G={"clef": "M376 415Q375 424 376 427Q378 430 382 434Q465 510 518 605Q570 700 572 815Q572 881 555 942Q538 1002 507 1048Q495 1066 480 1081Q464 1097 455 1098Q444 1097 425 1082Q406 1067 390 1050Q335 987 313 903Q291 819 292 739Q292 695 296 651Q301 607 306 575Q308 567 307 562Q306 558 297 551Q184 463 95 350Q5 237 0 87Q0 -48 90 -148Q180 -247 364 -252Q382 -252 400 -250Q418 -249 433 -246Q441 -244 444 -245Q447 -246 448 -255Q458 -307 466 -363Q474 -419 475 -456Q471 -563 418 -594Q365 -625 316 -622Q276 -621 256 -612Q236 -603 236 -593Q236 -588 243 -584Q251 -581 268 -576Q293 -570 313 -547Q334 -525 335 -482Q335 -440 310 -410Q285 -381 239 -380Q188 -381 160 -414Q132 -447 132 -495Q130 -548 170 -601Q211 -654 322 -658Q378 -661 446 -622Q513 -582 519 -458Q518 -413 509 -353Q499 -293 490 -244Q488 -236 491 -233Q493 -231 503 -227Q580 -196 625 -135Q670 -74 671 11Q670 110 606 180Q542 249 430 252Q411 251 407 254Q402 257 401 270ZM470 943Q495 943 512 923Q529 902 530 861Q527 778 473 710Q419 643 356 591Q351 586 348 588Q344 589 343 599Q340 619 339 643Q337 667 337 691Q340 809 381 876Q422 942 470 943ZM361 262Q364 249 361 245Q359 242 346 238Q279 214 241 162Q202 109 201 44Q202 -24 233 -70Q264 -115 316 -133Q322 -135 330 -137Q337 -139 343 -139Q349 -139 352 -136Q355 -133 355 -128Q355 -123 350 -120Q346 -117 340 -115Q308 -101 288 -72Q269 -43 268 -8Q269 35 295 66Q322 96 368 109Q380 112 383 111Q387 109 388 101L438 -197Q440 -205 437 -207Q435 -209 424 -211Q412 -213 398 -215Q383 -216 368 -216Q235 -214 158 -150Q82 -86 80 20Q78 64 95 123Q113 181 173 252Q218 301 254 334Q291 366 326 394Q333 400 336 399Q339 398 340 390ZM430 103Q428 112 430 115Q432 118 441 117Q503 110 545 66Q587 21 589 -46Q588 -94 563 -130Q538 -167 495 -188Q486 -193 483 -192Q480 -191 479 -182Z", "flat": "M12 -170Q17 -175 21 -175Q23 -175 25 -174Q27 -173 27 -173Q49 -160 68 -142Q87 -125 106 -112Q172 -65 199 -21Q227 22 226 57Q225 100 198 125Q172 150 136 153Q123 153 107 148Q92 143 81 136Q76 132 70 127Q63 122 59 122Q58 122 57 122Q55 122 54 123Q49 125 46 130Q43 135 43 140Q44 170 47 282Q50 393 50 422Q50 430 44 435Q39 439 31 439Q20 439 11 432Q1 425 0 411Q0 376 3 124Q6 -127 12 -170ZM47 -81Q47 -78 46 -46Q44 -13 44 19Q44 31 45 40Q45 48 46 51Q53 67 75 83Q97 99 116 100Q138 99 147 80Q157 62 157 42Q155 1 129 -36Q102 -72 68 -93Q62 -96 58 -96Q51 -96 49 -90Q47 -85 47 -81Z", "nat": "M141 181Q140 181 139 181Q138 180 137 180Q134 179 102 169Q70 158 47 157Q42 157 40 158Q37 159 37 162V329Q37 334 33 338Q30 341 25 341H12Q7 341 3 338Q0 334 0 329V-186Q0 -195 9 -195L11 -194Q12 -194 13 -194Q14 -194 15 -193Q28 -187 59 -176Q90 -164 114 -163Q122 -163 126 -165Q131 -168 131 -174V-323Q131 -328 134 -332Q138 -335 143 -335H156Q161 -335 164 -332Q168 -328 168 -323V179Q168 183 166 185Q163 187 160 187Q159 187 158 187Q157 187 156 186ZM37 39Q40 51 71 64Q101 78 122 79Q131 80 131 74V-29Q128 -43 99 -56Q71 -69 49 -70Q44 -70 40 -68Q37 -67 37 -64Z", "sharp": "M237 118Q242 120 246 125Q249 130 249 135V206Q249 210 247 212Q245 214 242 214Q241 214 240 214Q238 214 237 213Q236 213 226 209Q217 205 212 204Q207 204 202 208Q198 211 198 217V339Q198 344 194 347Q190 350 184 350Q176 350 172 347Q168 344 168 339V209Q167 201 165 193Q162 185 155 180Q145 174 125 166Q106 159 92 155Q85 156 83 162Q80 169 80 175V295Q80 300 76 303Q71 306 66 306Q58 306 54 303Q50 300 50 295V160Q50 149 46 142Q43 135 38 133Q32 130 23 126Q13 122 12 122Q7 120 3 116Q0 111 0 106V35Q0 26 9 26L11 27Q12 27 20 31Q28 34 35 37L36 38Q42 38 46 32Q50 26 50 20V-79Q50 -87 47 -93Q44 -100 39 -102Q33 -104 23 -108Q13 -112 12 -113Q7 -115 3 -119Q0 -124 0 -129V-200Q0 -209 9 -209L11 -208Q12 -208 20 -205Q28 -202 35 -199Q37 -198 38 -198Q43 -199 47 -204Q50 -210 50 -214V-337Q50 -342 54 -345Q58 -348 63 -348Q71 -348 75 -345Q80 -342 80 -337V-198Q80 -188 83 -183Q86 -177 90 -176L151 -151Q152 -151 152 -151L154 -150Q161 -151 164 -157Q168 -163 168 -168V-293Q168 -298 172 -301Q176 -304 181 -304Q189 -304 194 -301Q198 -298 198 -293V-151Q198 -145 201 -138Q204 -131 209 -128Q215 -125 226 -121Q236 -117 237 -117Q242 -115 246 -110Q249 -105 249 -100V-29Q249 -25 247 -23Q245 -21 242 -21Q241 -21 240 -21Q238 -21 237 -22L211 -32Q206 -32 202 -27Q198 -23 198 -14V79Q198 85 202 95Q205 105 211 108ZM168 -45Q161 -61 136 -72Q111 -84 92 -85Q87 -85 84 -84Q81 -82 80 -80Q79 -76 78 -62Q77 -48 77 -30Q77 -6 78 16Q79 37 80 44Q84 58 108 69Q132 81 153 82Q158 82 162 81Q166 79 168 76Q170 72 171 56Q172 40 172 19Q172 -2 171 -20Q170 -38 168 -45Z", "head": "M97 -125Q168 -123 229 -73Q291 -24 295 42Q294 81 268 103Q241 125 198 125Q113 123 58 74Q2 25 0 -42Q1 -81 28 -103Q56 -125 97 -125Z"};
+
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('doh.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('doh.'+k,JSON.stringify(v))}catch{}}};
+const RED='gfri pentecost 01-21 04-25 05-03 05-14 06-11 06-29 07-03 07-25 08-10 08-24 08-29 09-14 09-21 10-18 10-28 11-30 12-26 12-28 apostles apostles-easter-time several-martyrs one-martyr virgin-martyrs'.split(' ');
+const colour=c=>RED.includes(c.i)?'red':/^(adv|lent|holywk|hsat|office-for)/.test(c.i)?'violet':/^(ot|dt|compline)/.test(c.i)?'green':'gold';
+const ALL=[];CAL.forEach(p=>p.g.forEach(g=>g.c.forEach(c=>{c.part=p;c.grp=g.n;c.col=colour(c);ALL.push(c)})));
+const byId=i=>ALL.find(c=>c.i===i);
+const have=h=>!!TUNES[h[2]]?.c,lack=c=>c.h.filter(h=>!have(h)).length;
+const SLOTS=ALL.flatMap(c=>c.h),GOT=SLOTS.filter(have).length;
+const NUM={590:['blessed-virgin-mary',1]};ALL.forEach(c=>c.h.forEach((h,i)=>{const n=TUNES[h[2]]?.n;if(n&&!NUM[n])NUM[n]=[c.i,i]}));
+
+/* ---------- today ---------- */
+const day=(y,m,d)=>new Date(y,m,d,12),add=(d,n)=>day(d.getFullYear(),d.getMonth(),d.getDate()+n),gap=(a,b)=>Math.round((a-b)/864e5);
+const sunBefore=d=>add(d,-d.getDay()),sunFrom=d=>add(d,(7-d.getDay())%7);
+function easter(y){const a=y%19,b=y/100|0,c=y%100,d=b>>2,e=b%4,g=(8*b+13)/25|0,h=(19*a+b-d-g+15)%30,i=c>>2,k=c%4,l=(32+2*e+2*i-h-k)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114;return day(y,(n/31|0)-1,n%31+1)}
+function season(d){
+ const y=d.getFullYear(),E=easter(y),n=gap(d,E),adv=sunFrom(day(y,10,27)),M=d.getMonth(),D=d.getDate();
+ if(M===11&&D>=25){const c=day(y,11,25).getDay();return D===(c===0?30:32-c)?'holyfam':'xmas1'}
+ if(d>=adv)return M===11&&D>=17?'adv2':'adv1';
+ const ep=sunFrom(day(y,0,2)),bap=ep.getDate()>6?add(ep,1):add(ep,7);
+ if(M===0&&D===1)return'mothergod';
+ if(d<ep)return'xmas1';if(d<bap)return'xmas2';if(gap(d,bap)===0)return'baptism';
+ if(n>=-46&&n<=49){
+  if(n<-7)return d.getDay()?'lentwk':'lentsun';
+  return n<-3?'holywk':n===-3?'hthu':n===-2?'gfri':n===-1?'hsat':n<42?'easter1':n===42?'ascension':n<49?'easter2':'pentecost'}
+ const s={56:'trinity',63:'corpus',68:'sacredheart'}[n];if(s)return s;
+ const king=add(adv,-7);if(gap(d,king)===0)return'king';
+ const wk=n<0?gap(sunBefore(d),sunBefore(bap))/7+1:34-gap(king,sunBefore(d))/7;
+ return'ot'+(wk%2?1:2)+d.getDay()}
+const now=new Date(),mmdd=String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+const TODAY=[byId(season(day(now.getFullYear(),now.getMonth(),now.getDate())))];
+{const also={holyfam:'xmas1',mothergod:'xmas1',baptism:'xmas2'}[TODAY[0].i];if(also)TODAY.push(byId(also))}
+if(byId(mmdd))now.getDay()?TODAY.unshift(byId(mmdd)):TODAY.splice(1,0,byId(mmdd));
+
+/* ---------- music ---------- */
+const KEY=[[0,0,'C'],[1,-5,'D♭'],[1,2,'D'],[2,-3,'E♭'],[2,4,'E'],[3,-1,'F'],[4,-6,'G♭'],[4,1,'G'],[5,-4,'A♭'],[5,3,'A'],[6,-2,'B♭'],[6,5,'B']],SCALE=[0,2,4,5,7,9,11],mod=(a,b)=>((a%b)+b)%b;
+const BREATH={',':.5,';':1,':':1.5,'|':2};
+const parse=m=>{
+ const out=m.split(' ').filter(Boolean).map(w=>w in BREATH?{bar:w}:{n:w.split('/').map(x=>{const r=/^(-?\d+)([b#]?)([._~]?)$/.exec(x);return{g:+r[1],a:r[2]==='b'?-1:r[2]?1:0,k:r[3]}})});
+ const flat=[];out.forEach((e,i)=>e.n?.forEach((x,j)=>{x.last=j===e.n.length-1&&!!out[i+1]?.bar||j===e.n.length-1&&i===out.length-1;flat.push(x)}));
+ flat.forEach((x,i)=>{x.p=x.k==='.'?2:x.k==='_'?(x.last?2:1.5):1;if(flat[i+1]?.k==='~')x.p=Math.max(x.p,1.5)});
+ return out};
+let cel,hour=0,tune=null,song=[],amen=[],shift=0,verses=1,tempo=store.get('tempo',144);
+const midi=x=>tune.d+shift+12*Math.floor(x.g/7)+SCALE[mod(x.g,7)]+x.a;
+
+function draw(){
+ const box=$('score');box.textContent='';if(!tune)return;
+ const W=box.clientWidth||340,dd=tune.d+shift,[tl,sig,]=KEY[mod(dd,12)],tonic=tl+7*(Math.floor(dd/12)-5);
+ const order=[3,0,4,1,5,2,6],alt=Array(7).fill(0);(sig>0?order:[...order].reverse()).slice(0,Math.abs(sig)).forEach(l=>alt[l]=Math.sign(sig));
+ const sigAt=(sig>0?[10,7,11,8,5,9,6]:[6,9,5,8,4,7,3]).slice(0,Math.abs(sig));
+ let idx=0;
+ const segs=ev=>{const o=[[]];ev.forEach(e=>{o.at(-1).push(e);if(e.bar)o.push([])});return o.filter(s=>s.length)};
+ const A=segs(song),B=segs(amen);
+ const width=s=>s.reduce((w,e)=>w+(e.bar?1.6:e.n.length*1.42+.75+e.n.filter(x=>x.a).length*1.1+(e.n.filter(x=>x.k==='.').length*.6)),0);
+ const lead=4+Math.abs(sig)*.95;
+ const S=Math.min(11,Math.max(7.6,W/(lead+Math.max(...A.map(width))+.6)));
+ const render=(list,label)=>{
+  const sys=[];let cur=[],w=lead;
+  for(const s of list){
+   const sw=width(s);
+   if(cur.length&&(w+sw)*S>W){sys.push(cur);cur=[];w=lead}
+   if((w+sw)*S<=W){cur.push(...s);w+=sw}
+   else for(const e of s){const ew=width([e]);if(cur.length&&!e.bar&&(w+ew)*S>W){sys.push(cur);cur=[];w=lead}cur.push(e);w+=ew}
+  }
+  if(cur.length)sys.push(cur);
+  if(label){const p=document.createElement('div');p.className='lab';p.textContent=label;box.append(p)}
+  for(const line of sys){
+   const st=x=>tonic+x.g,all=line.flatMap(e=>e.n||[]).map(st),hi=Math.max(11.5,...all)+2.6,lo=Math.min(1,...all)-2.2,y=s=>(hi-s)*S/2,H=(hi-lo)*S/2;
+   const gl=(k,x,yy,c='')=>`<path ${c} d="${G[k]}" transform="translate(${x.toFixed(1)} ${yy.toFixed(1)}) scale(${4*S/1000} ${-4*S/1000})"/>`;
+   const used=line.reduce((q,e)=>q+width([e]),lead);
+   const k=Math.min(1.3,Math.max(1,(W/S-lead-.3)/(used-lead)));
+   let x=.4*S,o='',end;o+=gl('clef',x,y(4));x+=3*S;
+   sigAt.forEach(p=>{o+=gl(sig>0?'sharp':'flat',x,y(p));x+=.95*S});x=lead*S;
+   let state={};
+   line.forEach((e,i)=>{
+    if(e.bar){
+     const bx=x+(i===line.length-1&&e.bar==='|'?.2:.35)*S*k,L=(a,b,q=0)=>o+=`<path d="M${bx+q} ${y(a)}V${y(b)}" stroke="currentColor" stroke-width="${S*.14}"/>`;
+     if(e.bar===',')L(11.2,9);else if(e.bar===';')L(8,4);else if(e.bar===':')L(10,2);else{L(10,2);L(10,2,S*.5);end=bx+S*.5}
+     x+=1.6*S*k;state={};return}
+    const xs=[];let top=99;
+    e.n.forEach(n=>{
+     const s=st(n),l=mod(s,7),want=alt[l]+n.a,have=state[s]??alt[l];
+     if(want!==have){o+=gl(want>0?'sharp':want<0?'flat':'nat',x,y(s));x+=1.1*S;state[s]=want}
+     const Y=y(s),cx=x+.59*S;xs.push([cx,Y]);top=Math.min(top,Y);
+     for(let q=0;q>=s;q-=2)o+=`<path d="M${x-.35*S} ${y(q)}h${1.9*S}" stroke="currentColor" stroke-width="${S*.12}"/>`;
+     for(let q=12;q<=s;q+=2)o+=`<path d="M${x-.35*S} ${y(q)}h${1.9*S}" stroke="currentColor" stroke-width="${S*.12}"/>`;
+     const u=S*.34;
+     o+=`<g class="n" data-i="${idx++}"><rect class="hit" x="${x-.25*S}" y="0" width="${1.7*S}" height="${H}" rx="4"/>`+(n.k==='~'?`<path class="sq" stroke-width="${S*.3}" stroke-linejoin="round" stroke-linecap="round" d="M${x-.05*S} ${Y+u}l${S*.22} ${-2*u}l${S*.22} ${2*u}l${S*.22} ${-2*u}l${S*.22} ${2*u}l${S*.22} ${-2*u}l${S*.2} ${1.6*u}"/>`:gl('head',x,Y))
+      +(n.k==='.'?`<circle cx="${x+1.55*S}" cy="${Y-(s%2===0?S*.5:0)}" r="${S*.2}"/>`:'')
+      +(n.k==='_'?`<rect x="${x-.05*S}" y="${Y-S*1.02}" width="${1.3*S}" height="${S*.17}"/>`:'')+'</g>';
+     x+=1.42*S*k+(n.k==='.'?.6*S:0)});
+    if(xs.length>1){const[a,b]=[xs[0],xs.at(-1)],up=e.n.some(n=>n.k==='_')?S*.6:0,c=top-S*1.75-up,ya=a[1]-S*.8-up,yb=b[1]-S*.8-up,cy=Math.min(c,(ya+yb)/2-S*.7);
+     o+=`<path fill="none" stroke="currentColor" stroke-width="${S*.13}" stroke-linecap="round" d="M${a[0]} ${ya}Q${(a[0]+b[0])/2} ${cy} ${b[0]} ${yb}"/>`}
+    x+=.75*S*k});
+   const R=end||Math.min(W,Math.max(x,W*.0));
+   let staff='';for(let s=2;s<=10;s+=2)staff+=`<path d="M0 ${y(s)}H${R}" stroke="currentColor" stroke-width="${S*.09}" opacity=".62"/>`;
+   box.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${W} ${H}" height="${H}" fill="currentColor" aria-hidden="true">${staff}${o}</svg>`)}
+ };
+ render(A);if(B.length)render(B,'Amen, once after the last verse');
+ mark(-1)}
+
+/* ---------- sound ---------- */
+/* The tune is written out as a WAV and played by an ordinary audio element, not Web Audio:
+   an iPhone in silent mode mutes Web Audio but still plays media. Rendering takes a fraction of a second,
+   so play() is still called inside the tap, which phones require. */
+const RATE=22050,HARM=[1,.42,.2,.16,.03,.05,0,.04],TAIL=2.2,waves={};
+const el=new Audio();el.preload='auto';let src='';
+let plan=[],raf=0,wl=null,playing=false,lit=-1,said='';
+function waveFor(m){if(waves[m])return waves[m];
+ const f=440*2**((m-69)/12),w=new Float32Array(1025);
+ HARM.forEach((a,k)=>{const g=a/Math.sqrt(1+(f*(k+1)/3200)**4);for(let i=0;i<1025;i++)w[i]+=g*Math.sin(2*Math.PI*(k+1)*i/1024)});
+ return waves[m]={f,w}}
+function render(ev,len){
+ const N=Math.ceil((len+TAIL)*RATE),x=new Float32Array(N),up=.045*RATE,down=.1*RATE;
+ for(const e of ev){const{f,w}=waveFor(e.m),s=Math.round(e.t*RATE),n=Math.min(N-s,Math.round((e.d+.05)*RATE));
+  for(const c of[-2.5,2.5]){const st=f*2**(c/1200)*1024/RATE;let ph=0;
+   for(let i=0;i<n;i++){const j=ph|0,g=Math.min(1,i/up,(n-i)/down);x[s+i]+=g*(w[j]+(w[j+1]-w[j])*(ph-j));ph+=st;if(ph>=1024)ph-=1024}}}
+ const wet=new Float32Array(N);   // light church reverb: six damped echoes, then two diffusers
+ for(const d of[558,594,639,678,711,746]){const b=new Float32Array(d);let q=0,k=0;for(let i=0;i<N;i++){const o=b[k];q=o*.7+q*.3;b[k]=x[i]+q*.83;wet[i]+=o;if(++k===d)k=0}}
+ for(const d of[278,113]){const b=new Float32Array(d);let k=0;for(let i=0;i<N;i++){const o=b[k],v=wet[i];b[k]=v+o*.5;wet[i]=o-v;if(++k===d)k=0}}
+ let top=0;for(let i=0;i<N;i++){x[i]+=.055*wet[i];const v=Math.abs(x[i]);if(v>top)top=v}
+ const out=new Int16Array(22+N),h=new DataView(out.buffer),t=(o,z)=>{for(let i=0;i<4;i++)h.setUint8(o+i,z.charCodeAt(i))},g=.85*32767/(top||1),fade=.3*RATE;
+ t(0,'RIFF');h.setUint32(4,36+N*2,true);t(8,'WAVE');t(12,'fmt ');h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);h.setUint32(24,RATE,true);h.setUint32(28,RATE*2,true);h.setUint16(32,2,true);h.setUint16(34,16,true);t(36,'data');h.setUint32(40,N*2,true);
+ for(let i=0;i<N;i++)out[22+i]=x[i]*g*Math.min(1,(N-i)/fade);
+ return new Blob([out],{type:'audio/wav'})}
+function sound(ev,len){
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+ if(src)URL.revokeObjectURL(src);src=URL.createObjectURL(render(ev,len));el.src=src;$('oops').textContent='';
+ return el.play().catch(e=>{if(e.name==='AbortError')return;stop();$('oops').textContent='This browser would not start the sound ('+e.name+'). Tap Play again, or open the page in Safari or Chrome.'})}
+function schedule(from){
+ const u=60/tempo,ev=[];let t=0,base=0;
+ const run=(list,verse)=>{let i=base;list.forEach(e=>{if(e.bar){t+=BREATH[e.bar]*u;return}e.n.forEach(x=>{ev.push({t,d:x.p*u,m:midi(x),i:i++,verse});t+=x.p*u})});return i};
+ const V=tune.v?verses:1;let endI=0;
+ for(let v=1;v<=V;v++)endI=run(song,v);
+ if(amen.length){base=endI;run(amen,0)}
+ const s=ev.findIndex(e=>e.i===from),z=ev[s<0?0:s].t;return{ev:ev.slice(s<0?0:s).map(e=>({...e,t:e.t-z})),len:t-z}}
+function start(from=0){
+ stop();if(!tune)return;const p=schedule(from);plan=p.ev;playing=true;$('play').textContent='Stop';sound(p.ev,p.len);
+ const tick=()=>{if(!playing)return;const t=el.currentTime;let c=null;for(const e of plan){if(e.t<=t+.02)c=e;else break}
+  if(c){mark(t<c.t+c.d?c.i:-1);const m=c.verse?(tune.v&&verses>1?`Verse ${c.verse} of ${verses}`:'Playing'):'Amen';if(said!==m){said=m;$('play').innerHTML=`Stop<small>${m}</small>`}}
+  if(t>p.len+.3){idle();return}raf=requestAnimationFrame(tick)};tick();
+ try{navigator.wakeLock?.request('screen').then(w=>{if(playing)wl=w;else w.release()}).catch(()=>{})}catch{}}
+function idle(){playing=false;cancelAnimationFrame(raf);mark(-1);$('play').textContent='Play';said='';wl?.release?.();wl=null}   // lets the last echo ring
+function stop(){el.pause();idle()}
+for(const x of['pause','ended'])el.addEventListener(x,()=>{if(playing&&(el.paused||el.ended))idle()});
+function mark(i){if(i===lit&&i>=0)return;lit=i;document.querySelectorAll('.n.on').forEach(e=>e.classList.remove('on'));
+ if(i<0)return;const e=document.querySelector(`.n[data-i="${i}"]`);if(!e)return;e.classList.add('on');
+ const s=e.closest('svg').getBoundingClientRect(),b=$('sheet').getBoundingClientRect();if(s.bottom>b.bottom||s.top<b.top)$('sheet').scrollTop+=s.top-b.top-20}
+
+/* ---------- screens ---------- */
+const row=c=>`<button class="row ${c.col}" data-c="${c.i}" aria-current="${c===cel}"><i></i><span>${esc(c.n)}${/^\d/.test(c.i)?`<small>${when(c)}</small>`:''}</span>${lack(c)?`<u class="no">${lack(c)===c.h.length?'missing':lack(c)+' missing'}</u>`:'<u>all here</u>'}</button>`;
+const when=c=>{const[m,d]=c.i.split('-');return day(2024,m-1,+d).toLocaleDateString('en-US',{month:'long',day:'numeric'})};
+let part=store.get('part','S');
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f.,]/g,'').toLowerCase().replace(/j/g,'i');
+function toc(){
+ $('today').innerHTML=`<h3>Today, ${now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</h3>`+TODAY.map(row).join('');
+ $('parts').innerHTML=CAL.map(p=>`<button data-p="${p.k}" aria-pressed="${p.k===part&&!$('q').value}">${esc(p.n)}</button>`).join('');
+ const q=plain($('q').value.trim()),mine=$('mine').checked,ok=c=>!mine||c.h.some(have),ttl=h=>TUNES[h[2]]?.e||h[1];
+ $('tally').textContent=`${GOT} of ${SLOTS.length} hymn places are read from the Divine Office Hymnal. The rest are marked missing.`;
+ if(q){const f=ALL.filter(ok).map(c=>[c,c.h.filter(h=>(!mine||have(h))&&(plain(h[1]).includes(q)||plain(ttl(h)).includes(q)||TUNES[h[2]]?.n===q))]).filter(([c,h])=>h.length||plain(c.n).includes(q));
+  $('toc').innerHTML=f.length?f.map(([c,h])=>row(c)+h.map(x=>`<button class="row" data-c="${c.i}" data-h="${c.h.indexOf(x)}"><span style="padding-left:22px">${esc(ttl(x))}<small>${esc(x[0])}</small></span></button>`).join('')).join(''):'<p class="empty">Nothing matches. Try the feast’s name or the first Latin words.</p>'}
+ else $('toc').innerHTML=CAL.find(p=>p.k===part).g.map(g=>{const l=g.c.filter(ok);return l.length?`<h3>${esc(g.n)}</h3>`+l.map(row).join(''):''}).join('')||'<p class="empty">No hymns from the hymnal in this part yet.</p>'}
+function open(c,h=0,push=true){
+ stop();cel=c;hour=h;part=c.part.k;document.body.classList.remove('list');
+ $('head').className=c.col;$('where').textContent=c.part.n+(/^\d/.test(c.i)?', '+when(c):', '+c.grp);$('name').textContent=c.n;
+ $('page').textContent=c.p.endsWith('+')?(c.part.k==='P'?'In the section that begins on p. 349':'In the section that begins on p. '+c.p.slice(0,-1)):'Hymnal p. '+c.p;
+ $('hours').innerHTML=c.h.map((x,i)=>`<button role="tab" data-h="${i}" aria-selected="${i===h}">${esc(x[0])}${have(x)?'':'<small>missing</small>'}</button>`).join('');
+ const b=$('hours').children[h];if(b)$('hours').scrollLeft=b.offsetLeft-$('hours').offsetLeft-60;
+ const x=c.h[h];tune=TUNES[x[2]]||null;$('title').textContent=tune?.e||x[1];
+ $('latin').innerHTML=tune?.e?`<em>${esc(x[1])}</em>${tune.n?`, hymn ${tune.n}`:''}`:'';
+ $('rub').innerHTML=esc(tune?.r||'').replace(/\d+/g,n=>NUM[n]&&n!==tune.n?`<button data-n="${n}">${n}</button>`:n);
+ $('miss').innerHTML=have(x)?'':tune?'<b>Missing: this hymnal page is not in the app yet.</b> The melody below is the Latin book’s version, standing in for now. The hymnal may differ.':'<b>Missing.</b> There is no melody for this hymn yet.';$('bar').hidden=!tune;$('bar').style.display=tune?'':'none';
+ if(tune){song=parse(tune.m);amen=tune.a?parse(tune.a+' |'):[];shift=store.get('key.'+x[2],0);verses=store.get('verses.'+x[2],tune.v||1);
+  $('src').textContent=(tune.c?`From the Divine Office Hymnal, in its printed key. ${tune.q}.`:`Stand-in source: ${tune.s}. The key is a guess.`)
+   +(tune.v?'':' The melody changes from stanza to stanza, so all of them are written out.')+(amen.length?'':' Its Amen is missing.')+(c.part.k==='P'?' Hours not shown come from the Common or the season.':/holyfam|mothergod/.test(c.i)?' Hours not shown come from Christmas Time before Epiphany.':'')}
+ else{$('src').textContent=''}
+ $('sheet').scrollTop=0;draw();labels();toc();
+ if(push&&location.hash.slice(1)!==c.i)history.replaceState(null,'','#'+c.i)}
+function labels(){
+ $('t').innerHTML=`${tempo}<small>Tempo</small>`;if(!tune)return;
+ $('v').innerHTML=tune.v?`${verses}<small>${verses===1?'Verse':'Verses'}</small>`:'All<small>Verses</small>';$('k').innerHTML=`${KEY[mod(tune.d+shift,12)][2]}<small>Key</small>`}
+const tid=()=>cel.h[hour][2];
+const step=(b,f)=>$(b).addEventListener('click',()=>{f();stop();labels()});
+step('v-',()=>{if(tune.v&&verses>1)store.set('verses.'+tid(),--verses)});step('v+',()=>{if(tune.v&&verses<20)store.set('verses.'+tid(),++verses)});
+step('t-',()=>store.set('tempo',tempo=Math.max(80,tempo-8)));step('t+',()=>store.set('tempo',tempo=Math.min(224,tempo+8)));
+const key=n=>{if(Math.abs(shift+n)<=7){shift+=n;store.set('key.'+tid(),shift);draw()}};step('k-',()=>key(-1));step('k+',()=>key(1));
+$('play').addEventListener('click',()=>playing?stop():start());
+$('pitch').addEventListener('click',()=>{stop();sound([{t:0,d:2,m:midi(song.find(e=>e.n).n[0])}],2)});
+$('score').addEventListener('click',e=>{const n=e.target.closest('.n');if(n)start(+n.dataset.i)});
+$('hours').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(cel,+b.dataset.h)});
+$('back').addEventListener('click',()=>{stop();document.body.classList.add('list');toc();document.querySelector('#toc [aria-current=true]')?.scrollIntoView({block:'center'})});
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.p){part=b.dataset.p;store.set('part',part);$('q').value='';toc();document.querySelector('nav').scrollTop=0}
+ else if(b.dataset.c)open(byId(b.dataset.c),+(b.dataset.h||0))});
+$('q').addEventListener('input',toc);$('mine').addEventListener('change',toc);
+$('rub').addEventListener('click',e=>{const n=NUM[e.target.dataset?.n];if(n)open(byId(n[0]),n[1])});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|BUTTON/.test(document.activeElement.tagName)&&tune){e.preventDefault();playing?stop():start()}});
+addEventListener('hashchange',()=>{const c=byId(location.hash.slice(1));if(c&&c!==cel)open(c,0,false)});
+let lw=0;const ro=new ResizeObserver(()=>{const w=$('score').clientWidth;if(w&&w!==lw){lw=w;if(!playing)draw()}});ro.observe($('score'));
+const linked=byId(location.hash.slice(1)),first=linked||TODAY[0],hr=now.getHours(),pref=hr<11?/^Lauds/:hr<16?/^(Sext|Daytime|Lauds)/:hr<21?/Vespers/:/Compline|Vespers/;
+open(first,linked?0:Math.max(0,first.h.findIndex(h=>pref.test(h[0]))),false);
+self.__t={season,schedule,ALL,TUNES,parse,open,byId,get plan(){return plan}};
+}
+</script>
+<script>
+{
+/* install, share and offline use; only in the hosted version */
+const box=document.getElementById('app'),url=location.origin+location.pathname;
+const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let ask=null;
+function show(){
+ const how=installed||ask?'':ios?'<p>To keep this on your Home Screen, open it in Safari, tap Share, then Add to Home Screen.</p>':'<p>To keep this as an app, open your browser’s menu and choose Install or Add to Home screen.</p>';
+ box.innerHTML=how+(ask?'<button id="inst">Install this app</button>':'')+(navigator.share||navigator.clipboard?'<button id="send">Share this app</button>':'');box.hidden=!box.innerHTML}
+show();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;show()});
+addEventListener('appinstalled',()=>{ask=null;show()});
+box.addEventListener('click',async e=>{
+ if(e.target.id==='inst'){const a=ask;ask=null;await a.prompt();show()}
+ if(e.target.id==='send')try{if(navigator.share)await navigator.share({title:document.title,url});else{await navigator.clipboard.writeText(url);e.target.textContent='Link copied'}}catch{}});
+if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
